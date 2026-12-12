@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"><title>Malaysia Citra · 章节练习与模拟测试</title>
+<style>
+:root{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#243428;background:#f2f1e9;--text:#243428;--muted:#516254;--line:#d6ddcf;--white:#fffef9;--green:#2a563e;--wash:#e8f1e5;--blue:#205881;--bad:#802f24;--bad-bg:#fbede8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-size:16px;line-height:1.58}
+button,select,input{font:inherit}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.frame{width:min(1120px,calc(100% - 48px));margin:auto}
+.site-head{background:#edece2;border-bottom:1px solid var(--line)}
+.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.home{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:750;text-decoration:none}
+.home:hover{text-decoration:underline}
+.course-code{color:var(--muted);font-size:.875rem}
+.intro{padding:26px 0 17px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2rem,4.2vw,2.65rem);line-height:1.17;letter-spacing:-.035em}
+.intro p{margin-top:6px;color:var(--muted)}
+.modes{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px}
+button{border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--green);cursor:pointer;min-height:44px;padding:7px 13px;font-weight:650}
+button:hover:not(:disabled){background:var(--wash);border-color:#91a78f}
+button:disabled{cursor:default;opacity:.62}
+.mode{background:transparent;border-color:transparent;border-bottom-width:2px;border-radius:6px 6px 0 0}
+.mode[aria-pressed=true]{background:var(--wash);border-color:var(--line);border-bottom-color:var(--green);color:#20432f}
+.filters{display:grid;grid-template-columns:1.1fr 1.2fr 1fr;gap:12px;margin:0 0 17px}
+.filters label{display:grid;gap:4px;color:var(--muted);font-size:.875rem;font-weight:650}
+select{min-width:0;width:100%;min-height:44px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--text)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,258px);align-items:start;gap:16px}
+.panel{border:1px solid var(--line);background:var(--white);border-radius:12px}
+.card{min-width:0}
+.card-meta{display:flex;gap:6px 14px;justify-content:space-between;flex-wrap:wrap;padding:12px 21px;border-bottom:1px solid var(--line);color:#415647;font-size:.875rem}
+.card-body{padding:18px 21px 20px}
+.reason{background:var(--wash);color:#2e553b;padding:8px 11px;margin:0 0 15px;border-radius:6px;font-size:.9rem;overflow-wrap:anywhere}
+#stem{font-size:clamp(1.16rem,2.5vw,1.42rem);font-weight:660;line-height:1.42;margin-bottom:14px;overflow-wrap:anywhere}
+fieldset{min-width:0;border:0;padding:0;margin:0}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:baseline;min-height:46px;padding:8px 11px;border:1px solid var(--line);border-radius:7px;cursor:pointer;overflow-wrap:anywhere}
+.option input{flex:none;accent-color:var(--green);margin:0;width:16px;height:16px}
+.option span{min-width:0}
+.option:has(input:checked){background:#edf3e9;border-color:#8eaa8d}
+.option:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.option:has(input:disabled){cursor:default}
+.option[data-mark="correct"]{background:#e7f1e4;border-color:#668c68}
+.option[data-mark="miss"]{background:var(--bad-bg);border-color:#bb8271}
+.guess{min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;padding-top:4px;color:var(--muted);font-size:.9rem}
+.guess input{width:17px;height:17px;accent-color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:10px}
+.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.primary:hover:not(:disabled){background:#214632;color:#fff}
+.feedback{background:#f1f5eb;border:1px solid #cbdaca;border-radius:7px;padding:12px;margin:12px 0 0}
+.feedback[data-result="wrong"],.feedback[data-result="unanswered"]{background:var(--bad-bg);border-color:#e5c8be}
+.feedback h3{font-size:1rem}
+.feedback p{margin-top:8px;overflow-wrap:anywhere}
+.ref{font-size:.875rem;color:var(--muted)}
+.rail{display:grid;gap:12px}
+.rail section,.rail details{padding:13px 15px}
+.rail h2{font-size:1rem}
+.metric{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.metric span,.weakness,.page-footer{color:var(--muted);font-size:.875rem}
+progress{width:100%;accent-color:var(--green);display:block;height:8px;margin:9px 0}
+.weakness{padding-left:18px;margin:8px 0 0}
+.weakness li+li{margin-top:5px}
+details summary{cursor:pointer;min-height:30px;font-weight:650}
+details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
+.empty{padding:21px}
+.empty p{margin:7px 0 14px}
+.page-footer{padding:18px 0;display:flex;gap:8px 18px;flex-wrap:wrap}
+.notice{padding:9px 12px;margin:0 0 12px;border:1px solid #e5c8be;background:var(--bad-bg);border-radius:7px;color:var(--bad)}
+.timed-panel{padding:15px 18px;margin-bottom:14px}
+.timed-panel h2{font-size:1.12rem}
+.timed-panel p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.timed-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px 16px}
+.timed-setup{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:11px}
+.timed-setup label{display:grid;gap:4px;min-width:min(100%,230px);font-size:.875rem;color:var(--muted);font-weight:650}
+.timed-clock{font-size:1.38rem;font-weight:750;font-variant-numeric:tabular-nums;color:var(--green)}
+.timed-clock[data-short]{color:var(--bad)}
+.timed-grid{display:grid;grid-template-columns:repeat(10,minmax(34px,1fr));gap:6px;max-width:512px;margin-top:12px}
+.timed-grid button{min-width:0;padding:4px;min-height:43px;font-weight:600}
+.timed-grid button[aria-current="step"]{outline:2px solid var(--blue);outline-offset:1px}
+.timed-grid button[data-status="answered"],.timed-grid button[data-status="correct"]{background:var(--wash);border-color:#99ad96}
+.timed-grid button[data-status="wrong"]{background:var(--bad-bg);border-color:#cf9e91;color:var(--bad)}
+.timed-grid button[data-status="blank"]{border-style:dashed}
+.timed-confirm{padding:10px 12px;margin-top:10px;border-radius:7px;background:var(--bad-bg)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:760px){.frame{width:calc(100% - 28px)}.layout{grid-template-columns:minmax(0,1fr)}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{padding:21px 0 13px}.card-meta,.card-body{padding-inline:15px}}
+@media(max-width:505px){.top{min-height:52px}.filters{grid-template-columns:minmax(0,1fr);gap:8px}.rail{grid-template-columns:minmax(0,1fr)}.modes{gap:2px}.mode{padding-inline:8px}.timed-grid{grid-template-columns:repeat(5,minmax(34px,1fr))}.timed-panel{padding-inline:13px}}
+.review-entry{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.review-entry summary{font-size:.92rem;cursor:pointer}
+.review-entry p{font-size:.92rem;margin:.55em 0}
+.review-entry:last-child{border:0}
+#review-list{max-height:56vh;overflow:auto}
+.filters{grid-template-columns:1.15fr 1.1fr 1.3fr .85fr}
+.filters label,.layout>*,.rail>*{min-width:0}
+.filters select{overflow:hidden;text-overflow:ellipsis}
+#chapter-progress button{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;text-align:left;width:100%;gap:6px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding-inline:0}
+#chapter-progress span{flex:none;font-variant-numeric:tabular-nums}
+#breakdown{display:flex;gap:6px;flex-wrap:wrap;margin:.7em 0}
+#breakdown span{background:var(--wash);color:var(--green);font-size:.9rem;padding:4px 9px;border-radius:6px}
+@media(max-width:850px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:505px){.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mode{padding-inline:1px}.filters{gap:6px 10px}.filters select{font-size:16px;padding-inline:4px}.intro h1{font-size:1.65rem}.intro p{font-size:.9rem}.card-body{padding-top:13px}.reason{font-size:.83rem}.actions button{flex-grow:1}}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 25px}
+.path{position:relative;text-align:left;padding:clamp(20px,3.5vw,36px);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:#fcfbf4;color:#264e40;border:1px solid #becdc1}
+.path:first-child,.path:first-child:hover{background:#194e40;color:#fffdf2}
+.path:hover{transform:translateY(-2px);box-shadow:0 7px 18px #163d2912}
+.path small{font-size:.77rem;letter-spacing:.11em;font-weight:650}
+.path b{font-size:clamp(1.48rem,3.2vw,2rem);line-height:1.3}
+.path span{font-size:1rem;font-weight:400;max-width:26em;margin-bottom:10px}
+.path em{font-size:.94rem;font-style:normal;font-weight:700;margin-top:auto;border-bottom:1px solid currentColor;padding-bottom:3px}
+.path svg{width:38px;height:38px;position:absolute;right:6%;top:12%;opacity:.83}
+.home-note{margin:12px 0 22px;color:var(--muted);font-size:.94rem}
+#choose-mode{margin-left:auto;font-size:.9rem}
+#pause-note{padding:9px 13px;margin:0 0 12px;border:1px solid #dfcb98;background:#fff4d8;border-radius:9px;color:#67481a}
+@media(max-width:620px){.paths{grid-template-columns:1fr;gap:12px;margin:5px 0 12px}.path{gap:7px}.path span{margin-bottom:1px;font-size:.93rem}.path svg{width:31px;height:31px}#choose-mode{margin-left:0;grid-column:1/-1}.home-note{font-size:.87rem}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="frame top"><strong class="home">CITRA　/　练习室</strong><span class="course-code">MPU1052</span></div></header>
+<main class="frame">
+<header class="intro"><h1>Malaysia Citra 刷题</h1><p>第 1–9 章 · Moodle 样卷、模拟 A–H 与章节自测 · <span id="total">260</span> 道英文单选</p></header>
+<section id="entrance" aria-label="选择模式">
+  <div class="paths">
+    <button class="path" id="enter-free" type="button">
+      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8Q12 5 20 10Q28 5 37 8V33Q28 30 20 35Q12 30 3 33ZM20 10V35M8 14L15 15M8 20L15 21M25 15L32 14M25 21L32 20"/></svg>
+      <small>PRACTICE</small><b>自由练习</b>
+      <span>不限时，逐题看解析。按章节、知识点或整卷练习，也可以让系统推荐下一题。</span>
+      <em>开始练习 →</em>
+    </button>
+    <button class="path" id="enter-timed" type="button">
+      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="20" cy="22" r="15"/><path d="M20 13V22L27 26M16 2H24M20 2V7M31 11L34 8"/></svg>
+      <small>MOCK TEST</small><b>模拟测试</b>
+      <span>20 题 · 25 分钟。选卷后手动开始，可中途暂停。交卷后查看分数和逐题解析。</span>
+      <em id="enter-exam-label">选择试卷 →</em>
+    </button>
+  </div>
+  <button id="sample-practice" type="button">Moodle 样卷 · 不限时顺练 →</button>
+  <p class="home-note" id="home-summary"></p>
+  <p class="home-note">想熟悉样卷考点，先做 G 卷。想检查九章掌握情况，选 A–F 或 H 卷。答错、未答和标记不确定的题会进入错题本。</p>
+</section>
+<div id="workspace" hidden>
+<nav class="modes" aria-label="练习方式">
+  <button type="button" class="mode" data-mode="smart" aria-pressed="true">智能推荐</button>
+  <button type="button" class="mode" data-mode="timed" aria-pressed="false">限时模拟</button>
+  <button type="button" class="mode" data-mode="ordered" aria-pressed="false">按卷顺练</button>
+  <button type="button" class="mode" data-mode="wrong" aria-pressed="false">错题复练</button>
+  <button type="button" id="choose-mode">返回首页</button>
+</nav>
+<p id="pause-note" hidden></p>
+<div id="practice-filters" class="filters" aria-label="题目范围">
+  <label>题库 <select id="set"></select></label>
+  <label>章节 <select id="chapter"></select></label>
+  <label>知识点 <select id="topic"></select></label>
+  <label>能力层级 <select id="level"></select></label>
+</div>
+<p id="storage-warning" class="notice" role="alert" hidden>浏览器未启用本地存储。本次打开期间仍可作答。</p>
+<noscript><p class="notice">请启用 JavaScript 以使用题库。</p></noscript>
+<section id="timed-panel" class="panel timed-panel" aria-label="限时模拟" hidden>
+  <div id="timed-setup" hidden>
+    <h2>选择一套模拟卷</h2>
+    <p>每套 20 道单选，按样卷分为记忆、理解、应用、分析各 5 题。练习计时 25 分钟，到时自动交卷。</p>
+    <p>G 卷集中练样卷涉及的族群、语言与宗教景点。A–F 和 H 卷覆盖全部九章。</p>
+    <div class="timed-setup">
+      <label for="timed-set">试卷<select id="timed-set"></select></label>
+      <button id="timed-start" type="button" class="primary">开始计时</button>
+      <button id="timed-return" type="button" hidden>回看上次成绩</button>
+    </div>
+  </div>
+  <div id="timed-run" hidden>
+    <div class="timed-row">
+      <div><h2 id="timed-title" tabindex="-1"></h2><p id="timed-summary"></p></div>
+      <time id="timed-clock" class="timed-clock" aria-label="剩余时间" role="timer"></time>
+      <button id="pause-exam" type="button">暂停去练习</button>
+      <button id="timed-submit" type="button">交卷</button>
+      <button id="timed-review-wrong" type="button" class="primary" hidden>复练本卷错题与未答题</button>
+      <button id="timed-restart" type="button" hidden>另选试卷</button>
+    </div>
+    <div id="timed-confirm" class="timed-confirm" hidden>
+      <p id="timed-confirm-text"></p>
+      <div class="actions"><button id="timed-continue" type="button">继续答题</button><button id="timed-confirm-button" type="button" class="primary">确认交卷</button></div>
+    </div>
+    <div id="breakdown" aria-label="各层级得分" hidden></div>
+    <nav id="timed-grid" class="timed-grid" aria-label="跳到指定题目"></nav>
+  </div>
+</section>
+<div class="layout">
+  <div>
+    <section id="card" class="panel card" aria-labelledby="stem" hidden>
+      <header class="card-meta"><strong id="item-origin"></strong><span id="item-category"></span></header>
+      <form id="answer-form" class="card-body" autocomplete="off">
+        <p id="reason" class="reason" hidden></p>
+        <h2 id="stem" lang="en" tabindex="-1"></h2>
+        <fieldset><legend class="sr-only">Choose one answer</legend><div id="options" class="options" lang="en"></div></fieldset>
+        <label class="guess" id="guess-row"><input id="guess" type="checkbox">这题不太确定</label>
+        <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
+          <h3 id="feedback-title" tabindex="-1"></h3>
+          <p id="answer-text" lang="en"></p>
+          <p><strong>怎么判断</strong> <span id="explain"></span></p>
+          <p><strong>其余选项</strong> <span id="distractors"></span></p>
+          <p class="ref" id="reference"></p>
+        </section>
+        <footer class="actions">
+          <button id="previous" type="button" hidden>上一题</button>
+          <button id="skip" type="button">跳过</button>
+          <button id="grade" type="submit" class="primary" disabled>确认答案</button>
+          <button id="next" type="button" class="primary" hidden>下一题 →</button>
+        </footer>
+      </form>
+    </section>
+    <section id="empty" class="panel empty" aria-labelledby="empty-title" hidden>
+      <h2 id="empty-title" tabindex="-1"></h2>
+      <p id="empty-text"></p>
+      <button id="restart" type="button" class="primary"></button>
+    </section>
+  </div>
+  <aside class="rail" aria-label="复习进度">
+    <section class="panel" aria-labelledby="progress-title">
+      <h2 id="progress-title">练习进度</h2>
+      <p class="metric"><span>已练题目</span><strong id="coverage"></strong></p>
+      <progress id="coverage-bar" aria-label="题目覆盖率"></progress>
+      <p class="metric"><span>各题最近正确率</span><strong id="accuracy"></strong></p>
+      <p class="metric"><span>待巩固 / 已到期</span><strong id="pending"></strong></p>
+    </section>
+    <section class="panel" aria-labelledby="weak-title">
+      <h2 id="weak-title">优先复习</h2>
+      <ul class="weakness" id="weakness"></ul>
+    </section>
+    <details class="panel" id="review-book">
+      <summary>错题本与解析 <span id="review-count"></span></summary>
+      <div id="review-list"></div>
+    </details>
+    <details class="panel" id="chapter-book">
+      <summary>各章进度与选练</summary>
+      <div id="chapter-progress"></div>
+    </details>
+    <details class="panel">
+      <summary>推荐依据</summary>
+      <p>到期的错题优先，再练未答题和不确定题，并按薄弱知识点与章节覆盖推荐新题。模拟卷中留空的题可立即补练，不计入已练数量。两轮按间隔答对后移出错题本。</p>
+      <p>第一次复练间隔为完成 3 道其他题或 20 分钟，下一轮为完成 6 道其他题或 1 天。错题复练模式可提前重做，提前答对不会直接跳过复练间隔。</p>
+    </details>
+  </aside>
+</div>
+</div>
+<footer class="page-footer">
+  <span>MPU1052 · 小组自测</span>
+  <span>记录只保存在当前浏览器。Moodle 样卷的参考答案与解析由课件和题意整理。</span>
+</footer>
+</main>
+<script type="application/json" id="bank">{"sets":{"sample":"Moodle 样卷","a":"原创模拟 A","b":"原创模拟 B","c":"原创模拟 C","d":"原创模拟 D","e":"原创模拟 E","f":"原创模拟 F","g":"原创模拟 G · 样卷考点专项","h":"原创模拟 H","drill":"章节自测"},"chapters":{"1":"历史与地理","2":"文化多样性","3":"语言与沟通","4":"艺术与遗产","5":"政治与政府","6":"经济与发展","7":"国际旅游","8":"国际角色","9":"可持续发展与技术"},"levels":{"C1":"C1 记忆","C2":"C2 理解","C3":"C3 应用","C4":"C4 分析"},"topics":{"history":"国家历史与时间线","geography":"地理与区域发展","indigenous":"族群与集合称谓","festival":"家庭习俗、节庆与宗教","cohesion":"共同归属与社会凝聚力","sharedlanguage":"共通语言与多语尊重","languageuse":"语码、文字与场合","arts":"表演与工艺","heritage":"遗产分类与传承","government":"政府职能与宪政权限","economy":"增长、产业与包容性","digital":"数字经济与技能","sites":"宗教景点及建筑线索","tourism":"旅游类型与发展","diplomacy":"国际组织与合作","future":"智慧城市与可持续发展"},"questions":[{"id":"sample-01","set":"sample","number":1,"chapter":"2","topic":"indigenous","level":"C1","stem":"Which community is listed under the collective term Orang Ulu?","options":["Iban","Kelabit","Kadazan-Dusun","Bajau"],"answer":"B","explain":"Kelabit is one of the communities taught under Orang Ulu. 集合词把几个砂拉越原住民社区放在同一广义称谓下，判题条件是“被课件归入”，仅知道某群体位于东马还不够。","distractors":"A Iban 在砂拉越课件中单列；C Kadazan-Dusun、D Bajau 是沙巴的例子。"},{"id":"sample-02","set":"sample","number":2,"chapter":"2","topic":"festival","level":"C1","stem":"Which of these is a common tradition during Chinese New Year?","options":["A harvest procession","A temple pilgrimage","A harvest thanksgiving ceremony","A family reunion"],"answer":"D","explain":"A family reunion（家庭团圆）是课件明列的新年主题，常体现为亲属聚餐和探访。题干问的是常见传统，不要求每个家庭都以完全相同方式庆祝。","distractors":"A、C 把丰收题材放进了春节题干；B 某些家庭或会拜庙，但“朝圣”并非这道题的代表性配对。"},{"id":"sample-03","set":"sample","number":3,"chapter":"7","topic":"sites","level":"C1","stem":"Which site beside Putrajaya Lake has a pink dome?","options":["Putra Mosque","Thean Hou Temple","Chin Swee Caves Temple","Batu Caves"],"answer":"A","explain":"“Putrajaya Lake + pink dome” 两条地理与建筑线索交叉指向 Putra Mosque。遇到景点题先配地点，再核对特征。","distractors":"B 的代表线索是妈祖及灯笼；C 是云顶山地九层塔；D 是雪兰莪石灰岩洞和神龛。"},{"id":"sample-04","set":"sample","number":4,"chapter":"7","topic":"sites","level":"C1","stem":"To whom is the Hindu pilgrimage site at Batu Caves dedicated?","options":["Lord Ganesha","Lord Vishnu","Lord Murugan","Lord Shiva"],"answer":"C","explain":"课件把 Batu Caves、Lord Murugan 和 Thaipusam 相联系。dedicated to 问奉祀对象，作答时用题干场所定位具体人名。","distractors":"A、B、D 都是印度教神祇；共享宗教背景不足以确定某个具体场所的主奉祀对象。"},{"id":"sample-05","set":"sample","number":5,"chapter":"7","topic":"sites","level":"C1","stem":"Which architectural feature is found at Chin Swee Caves Temple?","options":["A pink dome","A nine-storey pagoda","A row of traditional shophouses","A staircase leading to limestone caves"],"answer":"B","explain":"Chin Swee Caves Temple 的识别线索是山地环境和九层塔。pagoda 是塔，题干问 architectural feature，应选建筑特征。","distractors":"A 属 Putra Mosque；C 典型对应历史街区；D 的石灰岩洞和通往洞穴的台阶更贴合 Batu Caves。"},{"id":"sample-06","set":"sample","number":6,"chapter":"2","topic":"indigenous","level":"C2","stem":"What does the term Orang Ulu represent?","options":["A collective term for several Indigenous communities with distinct traditions","The name of a single community whose members share one set of traditions","A classification for communities that practise the same craft","The name of a traditional music style practised across Sarawak"],"answer":"A","explain":"Orang Ulu 是广义集合称谓，课件举 Kayan、Kenyah、Kelabit 等成员。distinct traditions 指群体各自保有实践，因此答题要写出“多个社区”和“各自传统”。","distractors":"B 将集合压缩为单一社区；C 擅自把同一种工艺定为分类依据；D 把群体称谓误读成乐种。"},{"id":"sample-07","set":"sample","number":7,"chapter":"2","topic":"festival","level":"C2","stem":"How can Chinese customary practices relate to Buddhism and Taoism?","options":["Customary practices follow the same religious pattern in every family.","The date of a celebration determines which religion a family practises.","Some customary practices can overlap with Buddhism or Taoism and vary among families.","Participation in a customary practice identifies a family’s religious affiliation."],"answer":"C","explain":"一项华人习俗可以与佛教、道教实践有交集，其意义和具体做法可能因家庭而异。题干问“如何相关”，保留 some、can 和 vary 的范围才准确。","distractors":"A 把所有家庭写成同一种模式；B 用时间推断信仰；D 用一次参与推断家庭归属，证据都超出题意。"},{"id":"sample-08","set":"sample","number":8,"chapter":"2","topic":"cohesion","level":"C2","stem":"What does the phrase “Different Cultures, Shared Society” mean?","options":["A common national identity develops when communities observe the same customs.","Communities participate in society mainly through their own cultural institutions.","National identity depends on how frequently people take part in cultural celebrations.","People can share public spaces and a national identity while maintaining distinct traditions."],"answer":"D","explain":"Shared society 强调共同的公共生活和归属感，同时不同群体可保有自己的传统。这里要读到共存的两个条件：共同参与与文化延续。","distractors":"A 把习俗一致当作前提；B 把参与缩到各自机构；C 让归属取决于庆典参加次数，三项都缺少题意依据。"},{"id":"sample-09","set":"sample","number":9,"chapter":"3","topic":"sharedlanguage","level":"C2","stem":"Why are both a shared national language and respect for different languages important?","options":["A common language helps people communicate across groups, while appreciating other languages supports respect for linguistic diversity.","A common language gives each community a separate way to mark its identity, while other languages provide a single national medium.","A common language supports communication within each community, while other languages serve mainly to standardise public messages.","A common language and community languages serve the same purpose, so their use can follow a single rule in every setting."],"answer":"A","explain":"共通语言降低跨群体沟通门槛，多语尊重关涉文化认同和包容。正确答案分别说明两者如何同时发挥作用。","distractors":"B 颠倒了公共媒介和社区身份的重点；C 夸大其他语言的标准化功能；D 把两类用途合成一条适用于所有场合的规则。"},{"id":"sample-10","set":"sample","number":10,"chapter":"7","topic":"sites","level":"C2","stem":"Why might a visitor interpret Thean Hou Temple’s lanterns and architecture differently around Chinese New Year?","options":["The festivities change the temple’s architectural style.","The festivities provide an opportunity to experience the temple’s festive atmosphere.","The festivities make the lanterns a feature unique to that temple.","The festivities replace the temple’s usual role as a place of worship."],"answer":"B","explain":"around Chinese New Year 让题目从固定的建筑形态转到访客的节庆体验。活动、灯饰和现场氛围给访客提供了理解庙宇的另一层语境。","distractors":"A 把体验变化说成建筑风格改变；C 把特色扩大成独有；D 假定节庆替代礼拜功能。"},{"id":"sample-11","set":"sample","number":11,"chapter":"2","topic":"indigenous","level":"C3","stem":"A student is writing a caption for a display of a beadwork piece made by a Kenyah artisan. Which caption applies the slide’s description most accurately?","options":["“A uniform design used by every community classified as Orang Ulu.”","“A Sarawak craft whose maker’s community can be determined from the material alone.”","“A piece by a Kenyah artisan, identified by the broad label Orang Ulu in place of the community name.”","“A piece by a Kenyah artisan. The Kenyah are one of several communities grouped under the term Orang Ulu.”"],"answer":"D","explain":"一块准确的说明牌应同时保留已知的具体身份 Kenyah 和所属的广义集合 Orang Ulu。这是把定义落实到具体作品署名。","distractors":"A 假定各社区设计统一；B 无依据地从材料反推族群；C 用上位名称取代了已有的具体识别信息。"},{"id":"sample-12","set":"sample","number":12,"chapter":"2","topic":"festival","level":"C3","stem":"A student magazine interviews two families about Chinese New Year. Both families have a reunion dinner. One family says it practises ancestor veneration, and the other says it does not. Which caption best reflects the interviews?","options":["“Both families share a reunion tradition, and their customary practices differ.”","“Both families share a reunion tradition and follow the same religious practices.”","“Both families share a reunion tradition that includes ancestor veneration.”","“The families have different reunion traditions because their ancestor veneration practices differ.”"],"answer":"A","explain":"按题干对齐两项观察：两家共同吃团圆饭，祭祖做法有区别。A 同时反映共通点和差异。","distractors":"B 把两家实践视为相同；C 把祭祖外推到两家；D 用祭祖差异改写了题干确认的共同团圆传统。"},{"id":"sample-13","set":"sample","number":13,"chapter":"3","topic":"sharedlanguage","level":"C3","stem":"A student association is making a welcome board. Every reader must be able to find the registration desk, and the association also wants to acknowledge students’ different languages. Which layout meets both goals?","options":["Put each direction in a different language, with no common version.","Provide shared directions in Bahasa Melayu and include welcome messages in several languages.","Print the location in a different language on each copy and distribute copies at random.","Use several languages for decorative headings and leave the location to be announced later."],"answer":"B","explain":"情境有两个目标：每个人找得到地点，且多种语言受到承认。统一的 Bahasa Melayu 路线提供共同入口，多语欢迎词落实第二个目标。","distractors":"A、C 把必要指示分散，接收者可能读不到；D 把地点留待公布，缺少当下的公共指引。"},{"id":"sample-14","set":"sample","number":14,"chapter":"7","topic":"sites","level":"C3","stem":"An architecture student wants to photograph how a modern mosque combines a prominent dome with a lakeside setting. Which stop fits the assignment?","options":["Batu Caves","Chin Swee Caves Temple","Putra Mosque","Thean Hou Temple"],"answer":"C","explain":"modern mosque、prominent dome、lakeside 三条条件需同时成立，课件中的 Putra Mosque 位于湖边并以圆顶为识别点。","distractors":"A 是洞穴朝圣地；B 是山地庙宇与九层塔；D 是吉隆坡天后宫，三者都不满足“湖畔现代清真寺”。"},{"id":"sample-15","set":"sample","number":15,"chapter":"7","topic":"sites","level":"C3","stem":"A student is selecting a photograph to illustrate how a natural landform can form part of a place of worship. Which photograph best fits the purpose?","options":["A pagoda framed by the hills around Chin Swee Caves Temple","The pink dome reflected in Putrajaya Lake","Lanterns hanging from the roof of Thean Hou Temple","A shrine located inside the limestone caves at Batu Caves"],"answer":"D","explain":"关键措辞是 form part of，天然地貌需要实际构成礼拜空间。坐落在石灰岩洞穴内部的神龛直接满足这个条件。","distractors":"A 的山是画面背景；B 拍的是水面反射；C 是人造装饰，三个都未体现天然地貌构成礼拜空间。"},{"id":"sample-16","set":"sample","number":16,"chapter":"2","topic":"indigenous","level":"C4","stem":"An interview records a Kayan artisan discussing woodcarving and a Kelabit musician discussing traditional music. A draft report lists both interviews under Orang Ulu and concludes that the two communities have identical traditions. Where does the reasoning go wrong?","options":["It assumes a collective label is evidence that the communities have the same traditions.","It assumes that interviewing two artisans is enough to show both practised their crafts professionally.","It treats woodcarving and music as activities that could take place within the same community.","It assumes that a practising artisan can describe a tradition accurately."],"answer":"A","explain":"可观测证据是两位不同社区者的讲述，以及共同的上位标签。错误发生在把“属于同一集合”当成“两群体传统相同”的证据。","distractors":"B 引入职业身份这一额外议题；C 的同地共存并未形成原报告的结论；D 改问采访者是否准确，未指出推理跳步。"},{"id":"sample-17","set":"sample","number":17,"chapter":"2","topic":"cohesion","level":"C4","stem":"A survey asks students whether they share a sense of belonging in Malaysia and whether their families observe the same customs. Most report shared belonging, even though their answers about customs vary. Which conclusion follows from the two findings?","options":["The survey measures whether students participate equally in public life.","Differences in customs explain why some students report a weaker sense of belonging.","Shared belonging can coexist with differences in family customs.","A common national identity makes family customs less important to students."],"answer":"C","explain":"题干有两项并列观察：多数学生有共同归属，家中习俗有差别。由此能支持两者共存；样本的两个自报变量不直接建立因果。","distractors":"A 另加了公共参与测量；B 说习俗差异造成归属强弱；D 擅自判断学生对家庭传统的重视程度。"},{"id":"sample-18","set":"sample","number":18,"chapter":"3","topic":"sharedlanguage","level":"C4","stem":"A campus office uses Bahasa Melayu as a common language in its notices, but students report that staff sometimes dismiss their home languages during consultations. Which analysis best explains why the two observations can coexist?","options":["The notices show that students’ home languages are supported across campus.","A shared language can support access to information, while respectful treatment of linguistic diversity also depends on staff behaviour.","The consultation reports show that notices in a common language prevent students from understanding campus information.","The consultation reports establish that home languages are used more frequently than Bahasa Melayu on campus."],"answer":"B","explain":"告示测试信息是否有共同入口，咨询反映实际互动是否尊重他人。组织有共同告示，个别工作人员仍可能对家庭语言不尊重，两种观察能同时成立。","distractors":"A 从告示推断全校都支持家庭语言；C 从面谈抱怨推断告示难懂；D 从态度报告推断语言使用频率。"},{"id":"sample-19","set":"sample","number":19,"chapter":"7","topic":"sites","level":"C4","stem":"A visitor sees the words Caves Temple in the name of Chin Swee Caves Temple and concludes that its main feature must be the same as Batu Caves. Which comparison best tests the claim?","options":["Both places are identified mainly by limestone chambers containing shrines.","Both places are described mainly through the architecture of a pagoda.","The Batu Caves description highlights a pagoda, while the Chin Swee description highlights shrines within limestone caves.","The Batu Caves description highlights limestone caves with shrines, while the Chin Swee description highlights a pagoda and a mountain setting."],"answer":"D","explain":"测试推论时用课件描述校验名称。Batu Caves 的关键是石灰岩洞里的神龛，Chin Swee 的题目关键词是山地和九层塔。","distractors":"A、B 分别把一个特征套给两处；C 保留了两个特征，但把对应地点颠倒。"},{"id":"sample-20","set":"sample","number":20,"chapter":"7","topic":"sites","level":"C4","stem":"A brochure describes visits to Batu Caves during Thaipusam and to Thean Hou Temple during Chinese New Year. Its editor concludes that the two sites have the same religious significance because both receive visitors during festive periods. Which interpretation is better supported by these examples?","options":["Both sites draw visitors during festive periods, while their religious associations differ.","Both sites have the same religious significance because visitors can observe worship at either site.","The sites’ religious significance depends mainly on the number of visitors during each celebration.","The festival names identify when to visit, and the two sites honour the same deity."],"answer":"A","explain":"两个报道能支持“节庆期都吸引访客”。各地点的宗教关联要看传统和祭祀对象：Batu Caves 关联 Murugan 与 Thaipusam，天后宫关联妈祖和华人庙宇传统。","distractors":"B 把都有礼拜推成相同意义；C 以人数解释宗教意义；D 进一步假定同一神祇。"},{"id":"a-01","set":"a","number":1,"chapter":"1","topic":"history","level":"C1","stem":"On which date did the Federation of Malaya gain independence?","options":["16 September 1963","31 August 1957","9 August 1965","8 August 1967"],"answer":"B","explain":"关键词是 independence of the Federation of Malaya。1957 年摆脱殖民统治取得独立，1963 年则是扩展后的新联邦成立。碰见日期选项时先判断事件，再选年份。","distractors":"A 是马来西亚成立；C 是新加坡分离；D 是东盟成立。"},{"id":"a-02","set":"a","number":2,"chapter":"2","topic":"indigenous","level":"C1","stem":"Which community is one of the three major groups of Orang Asli in Peninsular Malaysia?","options":["Senoi","Iban","Kelabit","Kadazan-Dusun"],"answer":"A","explain":"题目限定 Peninsular Malaysia 和 Orang Asli。课件把半岛原住民分成 Negrito、Senoi、Proto-Malay 三大组，Senoi 是选项中符合两条条件的群体。","distractors":"B Iban、C Kelabit 在砂拉越；D Kadazan-Dusun 是沙巴例子。"},{"id":"a-03","set":"a","number":3,"chapter":"4","topic":"arts","level":"C1","stem":"Which craft uses wax to resist dye on parts of a textile?","options":["Songket","Woodcarving","Beadwork","Batik"],"answer":"D","explain":"wax to resist dye 指利用蜡覆盖织物的局部，覆盖处在染色时抵抗染料渗入，形成图案。这是 batik 的工艺线索。","distractors":"A 是织入装饰线；B 雕刻木材；C 使用珠饰，三者的关键制作过程都不同。"},{"id":"a-04","set":"a","number":4,"chapter":"5","topic":"government","level":"C1","stem":"What is the name of Malaysia’s directly elected lower house?","options":["Dewan Negara","Conference of Rulers","Dewan Rakyat","Federal Court"],"answer":"C","explain":"这题问 directly elected lower house。Dewan Rakyat 议员经选民直接选举，也承担立法及监督行政等职能。","distractors":"A 是上议院；B 是马来统治者等参与的统治者会议；D 是司法机构。"},{"id":"a-05","set":"a","number":5,"chapter":"7","topic":"tourism","level":"C1","stem":"Which experience is associated with Sipadan in the slides?","options":["Exploring a historic shophouse district","Diving around a marine site with managed access","Visiting cool-climate tea estates","Looking at street murals in a restored alley"],"answer":"B","explain":"Sipadan 是课件里的沙巴潜水地点，海洋生物多样性与潜水许可管理是区分它与其他旅游场所的两个关键词。","distractors":"A 属历史街区体验；C 与高地茶园相符；D 是旧巷和壁画类城市体验。"},{"id":"a-06","set":"a","number":6,"chapter":"2","topic":"indigenous","level":"C2","stem":"What does a broad label such as Orang Ulu tell us about cultural practices?","options":["It specifies one ritual followed by each group.","It identifies the material used by every artisan.","It gives the religion of each household.","It groups several communities that can maintain distinct practices."],"answer":"D","explain":"Orang Ulu 是上位标签，能够说明多个具名社区被放在同一集合中。若要讨论仪式、宗教、材料或技艺，还需要社区或个体层面的资料。","distractors":"A、B 冒然把某种实践推广到所有成员；C 试图直接由标签推出家庭信仰。"},{"id":"a-07","set":"a","number":7,"chapter":"3","topic":"sharedlanguage","level":"C2","stem":"Why can a shared language and several community languages be useful in the same society?","options":["They all serve exactly the same purpose.","A shared language helps people communicate across groups, while community languages also carry heritage and identity.","In a multilingual society, each public message must use a different language.","Community languages replace the need for common instructions."],"answer":"B","explain":"公共场合有共通语言时，来自不同背景的人更容易交换信息；社区语言还帮助承载家庭记忆、故事和身份。这两个功能可以并行。","distractors":"A 把不同功能等同；C、D 把多语生态误写成每条消息必须换语言，或取消共同指示。"},{"id":"a-08","set":"a","number":8,"chapter":"6","topic":"economy","level":"C2","stem":"How does inclusive growth extend the idea of economic growth?","options":["It considers who can participate in and benefit from development.","It focuses solely on rising output.","It measures growth entirely through foreign investment.","It counts rural activities separately from national development."],"answer":"A","explain":"inclusive 的焦点是参与和受益范围。若产出增加，但就业或服务只覆盖少数人，还要进一步评估地区与社会群体谁得到了机会。","distractors":"B 只看产出；C 将增长压缩成外资单一指标；D 把乡村划出去也无法判断包容性。"},{"id":"a-09","set":"a","number":9,"chapter":"8","topic":"diplomacy","level":"C2","stem":"How does UN peacekeeping differ in purpose from membership in a regional trade agreement?","options":["They use the same tools to maintain cross-border stability.","Peacekeeping negotiates market access, while trade agreements monitor ceasefires.","Peacekeeping supports conflict-affected communities, while trade agreements set terms for economic cooperation.","Peacekeeping and trade agreements primarily protect shipments between member states."],"answer":"C","explain":"维和任务帮助维持和平、保护平民并在授权范围内提供支持；贸易协定通过市场准入与合作规则安排经济关系。两者都可能是国际合作，但职能不同。","distractors":"A 把手段说成相同；B 把维和与贸易职能互换；D 将不同的合作缩成货物安保。"},{"id":"a-10","set":"a","number":10,"chapter":"9","topic":"future","level":"C2","stem":"Why is a smart city strategy judged partly by residents’ quality of life?","options":["Modern buildings are a measure of who can use public services.","The number of sensors measures public benefit directly.","Greater use of apps demonstrates improved transport for all residents.","Technology is used to improve how people access and experience urban services."],"answer":"D","explain":"“smart” 的判断看技术能否改善服务可达性、交通效率、可持续性和生活质量。可以买到设备，也要看居民实际能否使用、服务能否变好。","distractors":"A 用建筑外观代替可达性；B 用设备数量代替结果；C 用 app 使用情况外推所有居民的出行改善。"},{"id":"a-11","set":"a","number":11,"chapter":"3","topic":"languageuse","level":"C3","stem":"A group works in English during a formal meeting and switches to a home language with relatives. What does this illustrate?","options":["Language choice changes with audience, purpose and setting.","Each switch introduces a new writing system.","Formal meetings require a regional dialect.","Each speaker has a different first language at every meeting."],"answer":"A","explain":"题干对比正式会议的英语和家庭环境的家庭语言。变的是听众和交往目的，语言选择随场景调整，体现 code-switching / language choice。","distractors":"B 引入书写系统；C 误推正式会议必须用方言；D 把场景使用语当成第一语言改变。"},{"id":"a-12","set":"a","number":12,"chapter":"5","topic":"government","level":"C3","stem":"A proposal concerns the registration of land within a state. Which list best identifies the ordinary legislative subject in the slides?","options":["Federal List","Concurrent List","State List","Parliamentary House List"],"answer":"C","explain":"题干限定 ordinary land registration，课程把土地事务列为州清单代表事项。应用题先抓具体政策事项，再回忆它走哪个层级。","distractors":"A 常见例子是国防、外交和全国教育；B 常见例是公共卫生、城乡规划；D 并非课件中的立法清单。"},{"id":"a-13","set":"a","number":13,"chapter":"7","topic":"tourism","level":"C3","stem":"A university hosts students from abroad for a field course on local crafts. Which type of tourism best fits the primary purpose?","options":["Healthcare tourism","Edu-tourism","Shopping tourism","Business tourism"],"answer":"B","explain":"判断旅游类型先看 primary purpose。这个活动的核心是国际学生参加田野课程，所以是 edu-tourism，旅途中体验工艺是学习内容。","distractors":"A 主要为医疗；C 主要为消费购物；D 通常以商务目标为核心。"},{"id":"a-14","set":"a","number":14,"chapter":"9","topic":"future","level":"C3","stem":"A city wants to cut waiting time for buses and improve access for residents. Which measure fits a smart mobility goal?","options":["Publish route maps, then set schedules without collecting travel data.","Install digital ticket machines and use receipts as the only service measure.","Collect bus data for an annual report and preserve existing service levels.","Use live travel data to improve bus information and adjust service where needed."],"answer":"D","explain":"只有 D 用实时出行数据直接改善候车信息和班次。这个例子展示“技术输入 → 规划决策 → 乘客服务”的完整机制。","distractors":"A、C 未把数据用于运营；B 有数字设备，但支付凭据并不足以衡量候车体验和服务覆盖。"},{"id":"a-15","set":"a","number":15,"chapter":"4","topic":"heritage","level":"C3","stem":"A museum wants visitors to understand an intangible heritage practice associated with a woven textile. Which display best meets that aim?","options":["List the dimensions of the case.","Let a weaver demonstrate the skills and explain how they are passed on.","Show only a photograph of the gallery entrance.","Compare the height of two display cabinets."],"answer":"B","explain":"织工示范和教学说明展示了知识如何实践、如何传给下一代，属于无形层面。织物可作为具体载体帮助观众理解这一过程。","distractors":"A、C、D 只说明展示空间、尺寸或外观，缺少技艺传承的证据。"},{"id":"a-16","set":"a","number":16,"chapter":"2","topic":"festival","level":"C4","stem":"Two families join the same festival. One visits a place of worship and the other meets relatives at home. Which conclusion is most justified?","options":["The two families share the same religious interpretation of the festival.","The difference in activities shows that the festival has a different origin for each family.","The home visit demonstrates that family practice has become less important.","Participation in a shared festival can coexist with differences in family practice."],"answer":"D","explain":"同一节庆可以容纳不同家庭的实践方式。问“最有根据”时，只从观察中推出共同参加与行动有差异。","distractors":"A 额外推断宗教理解相同；B 从行动差异推断节日起源差异；C 评价家庭传统的重要性，题干无法支持。"},{"id":"a-17","set":"a","number":17,"chapter":"6","topic":"digital","level":"C4","stem":"Online sellers gain customers, but remote households still report weak internet access. Which interpretation accounts for both observations?","options":["Digital markets can expand commercial reach while unequal connectivity limits participation.","Growth in sales shows that connectivity has improved for the households surveyed.","Network problems in some areas demonstrate that the sellers’ gains are temporary.","The two observations show that training is a larger barrier than network coverage."],"answer":"A","explain":"市场触达与上网条件是不同变量。具备网络的卖家可能通过电商接触更多客户，同时偏远家庭仍面临连接障碍，两者没有逻辑矛盾。","distractors":"B 从销售增长推断偏远家庭连接改善；C 无法预测销售收益的持续时间；D 缺少培训因素的相对数据。"},{"id":"a-18","set":"a","number":18,"chapter":"7","topic":"tourism","level":"C4","stem":"A coastal town gets more visitors, but reports crowding and waste near reefs. Which conclusion best guides policy?","options":["The town should increase visitor capacity first and use arrivals as the chief measure of sustainability.","The town should assess reef health using hotel revenue as a proxy.","The town can measure benefits and environmental pressure separately, then manage visitor capacity and waste.","The town should monitor visitor satisfaction and use it to estimate coral recovery."],"answer":"C","explain":"游客带来订单时，拥挤与垃圾对珊瑚的压力要独立衡量。先约束客流与垃圾排放，再用经济和生态指标分别评价效果。","distractors":"A 用到访量代替可持续性；B 酒店收入无法衡量珊瑚；D 满意度也不是生态恢复指标。"},{"id":"a-19","set":"a","number":19,"chapter":"1","topic":"history","level":"C4","stem":"A timeline marks Malaya’s independence in 1957 and Malaysia’s formation in 1963. What would be lost if the two labels were merged?","options":["The distinction between establishing regional cooperation and joining the UN.","The distinction between achieving independence and forming the later federation.","The distinction between Singapore joining the federation and subsequently leaving it.","The distinction between colonial trade and post-independence industrialisation."],"answer":"B","explain":"两个时间点的意义分别是取得独立、以及通过加入地区扩大并组成马来西亚联邦。合并标签会把不同的国家建构阶段混为一谈。","distractors":"A、C、D 都含历史背景，但没有同时对应题干标记的两件事。"},{"id":"a-20","set":"a","number":20,"chapter":"8","topic":"diplomacy","level":"C4","stem":"A report cites Malaysia’s 2025 chairing of ASEAN and participation in a UN mission in Lebanon. Which interpretation uses the evidence most accurately?","options":["The examples show different forms of cooperation, regional coordination and global peacekeeping.","The chairmanship shows that ASEAN directed the UN mission.","The UN mission was Malaysia’s primary means of strengthening economic integration inside ASEAN.","Both examples show Malaysia managing security through its ASEAN chairmanship."],"answer":"A","explain":"一个证据展示在 ASEAN 平台协调区域事项，另一个展示在联合国授权下从事维和。两例合起来支持马来西亚能通过不同平台参与合作。","distractors":"B、C、D 都把不同组织和行动链条混接，材料并未说 ASEAN 指挥了联合国任务。"},{"id":"b-01","set":"b","number":1,"chapter":"1","topic":"geography","level":"C1","stem":"Which body of water separates Peninsular Malaysia from Sabah and Sarawak?","options":["Strait of Melaka","Sulu Sea","South China Sea","Gulf of Thailand"],"answer":"C","explain":"记住两条水域关系。南中国海分隔 Peninsular Malaysia 和 East Malaysia；马六甲海峡位于半岛西侧，重点在航运和贸易。","distractors":"A 处在另一侧；B 与沙巴附近区域有关但并非课件指的主要分隔水域；D 位于半岛北侧邻近区域。"},{"id":"b-02","set":"b","number":2,"chapter":"2","topic":"indigenous","level":"C1","stem":"Which pairing links a community and its harvest celebration correctly?","options":["Iban — Kaamatan","Bajau — Deepavali","Kadazan-Dusun — Gawai Dayak","Kadazan-Dusun — Kaamatan"],"answer":"D","explain":"Kadazan-Dusun 的稻作传统与沙巴 Kaamatan 常作考试配对。砂拉越的 Gawai Dayak 是另外一组丰收节线索。","distractors":"A 将 Iban 和沙巴节庆错配；B 的 Deepavali 是印度教灯节；C 将同一沙巴族群与砂拉越节庆错配。"},{"id":"b-03","set":"b","number":3,"chapter":"3","topic":"languageuse","level":"C1","stem":"Which term refers to the Arabic-derived script used to write Malay?","options":["Rumi","Jawi","Manglish","Lingua franca"],"answer":"B","explain":"Jawi 属阿拉伯字母衍生的马来语书写系统，Rumi 用罗马字母。题干中的 script 指写字体系，先排除语言类型和功能术语。","distractors":"A 是另一套文字；C 是马来西亚口语英语；D 指跨群体沟通语功能。"},{"id":"b-04","set":"b","number":4,"chapter":"4","topic":"arts","level":"C1","stem":"Which form features puppets casting shadows onto a screen?","options":["Wayang Kulit","Mak Yong","Bharatanatyam","Malay Gamelan"],"answer":"A","explain":"Wayang Kulit 通过光源、平面影偶和幕布呈现故事。“casting shadows onto a screen” 是强识别词组。","distractors":"B 是舞蹈戏剧；C 是古典印度舞；D 是传统音乐合奏。"},{"id":"b-05","set":"b","number":5,"chapter":"8","topic":"diplomacy","level":"C1","stem":"Which country is identified in Chapter 8 as ASEAN’s 11th member, admitted in 2025?","options":["Lao PDR","Cambodia","Brunei Darussalam","Timor-Leste"],"answer":"D","explain":"Chapter 8 把东帝汶 Timor-Leste 作为 2025 年纳入的第 11 个成员。该题依课件时间口径，题眼是 “2025” 与 “11th”。","distractors":"A、B、C 都是更早加入的成员；选择时先区分成员身份与加入时间。"},{"id":"b-06","set":"b","number":6,"chapter":"5","topic":"government","level":"C2","stem":"What is required when the Yang di-Pertuan Agong selects a Prime Minister?","options":["The candidate must be chosen by the Senate alone.","The candidate should be a Dewan Rakyat member likely to command majority confidence.","The candidate must be a State Governor.","The candidate must already lead the Federal Court."],"answer":"B","explain":"首相人选来自 Dewan Rakyat，并应可能获得下议院多数议员的信任。这里将最高元首的任命与议会信任规则连接起来。","distractors":"A 把决定交给上议院；C、D 用州元首和联邦法院职务取代课件所述条件。"},{"id":"b-07","set":"b","number":7,"chapter":"6","topic":"economy","level":"C2","stem":"Why does downstream processing matter for the rubber industry?","options":["It removes the need for agricultural production.","It keeps raw rubber separate from manufacturing.","It turns raw materials into manufactured products with additional value.","It makes all economic activities identical across regions."],"answer":"C","explain":"下游将原材料转成成品，例如橡胶制成手套和轮胎。收益来自加工、规格和用途创造的附加值，并可带动制造就业。","distractors":"A 和 B 错读了原料与制造的连结；D 将一项加工活动推广为地区经济结构必然一致。"},{"id":"b-08","set":"b","number":8,"chapter":"7","topic":"tourism","level":"C2","stem":"How can local cuisine contribute to a destination’s image?","options":["Food experiences can communicate local diversity and encourage visitors to explore it.","Restaurants determine where all historic sites are located.","Food branding works mainly by making every menu identical.","Food experiences show that visitors have a single reason for travelling."],"answer":"A","explain":"食物旅游让游客通过味道、烹饪和市场接触地方生活。多元菜式可以成为目的地的辨识度，并让当地传统走进旅游体验。","distractors":"B 引入场所选址因果；C 假定统一菜单才能打品牌；D 将旅行动机简化为单一理由。"},{"id":"b-09","set":"b","number":9,"chapter":"9","topic":"future","level":"C2","stem":"Which statement describes the role of MyDIGITAL in the lecture?","options":["It is a digital manufacturing plan focused mainly on factory automation.","It is a government initiative limited to putting services online.","It is a connectivity programme focused only on expanding network coverage.","It is a national initiative supporting digital transformation across the economy, government and society."],"answer":"D","explain":"MyDIGITAL 的三个目标是数字经济、数字政府和数字包容，跨多个部门与群体。网络或网上服务是其中的部分措施。","distractors":"A 只谈工厂自动化；B 只谈电子政务；C 只谈连通性，每个都把政策范围缩得过窄。"},{"id":"b-10","set":"b","number":10,"chapter":"2","topic":"festival","level":"C2","stem":"Why is a festival practice a limited basis for identifying a person’s religion?","options":["Each custom is legally assigned to only one group.","All religions share exactly the same practices.","Participation can reflect family and cultural custom, with different meanings for different participants.","A person’s religion can be inferred from the date of the activity alone."],"answer":"C","explain":"一种节庆习俗可有家庭、社会文化或宗教意义，参与的原因因家庭和个体不同。判断宗教归属应依据明确的自我表达或可靠信息。","distractors":"A、B 夸大群体一致性；D 只用日期推断信仰，跨过所给证据。"},{"id":"b-11","set":"b","number":11,"chapter":"4","topic":"heritage","level":"C3","stem":"A community wants children to learn a traditional performance after its experienced performers retire. What action best supports continuity?","options":["Build a permanent costume display and record who visits it.","Pay experienced practitioners to teach learners and support regular practice.","Record one performance and assess transmission by video views.","Promote the next show and count new audiences."],"answer":"B","explain":"技艺传承的核心是有人教、有人有机会反复做。让资深实践者指导并提供持续练习时间，才能直接触及题干里的退休断层。","distractors":"A、C、D 分别偏展示、传播与宣传，会提升可见度，但题中没有新增学习训练机会。"},{"id":"b-12","set":"b","number":12,"chapter":"9","topic":"future","level":"C3","stem":"A training programme aims to help young graduates whose qualifications do not match available jobs. Which measure directly addresses that problem?","options":["Work with employers to design skills training around actual vacancies.","Offer general job-search advice while retaining the existing training content.","Increase enrolment in the same programmes regardless of job demand.","Advertise opportunities more widely while leaving the skills taught unchanged."],"answer":"A","explain":"skills mismatch 指求职者的技能结构与岗位需求对不上。与雇主按真实岗位设计课程能直接缩小这个差距。","distractors":"B、C、D 可能扩大信息或名额，但原有课程或技能内容保持原样，未对准错配成因。"},{"id":"b-13","set":"b","number":13,"chapter":"7","topic":"sites","level":"C3","stem":"An itinerary needs a Hindu pilgrimage site where visitors can see limestone caves and shrines. Which destination fits both criteria?","options":["Putra Mosque","Thean Hou Temple","Chin Swee Caves Temple","Batu Caves"],"answer":"D","explain":"题干有两个条件：印度教朝圣和石灰岩洞里的神龛。Batu Caves 可以同时满足，并常与 Lord Murugan、Thaipusam 连记。","distractors":"A 是清真寺；B 是妈祖庙；C 虽名带 Caves，课件识别线索是山地和九层塔。"},{"id":"b-14","set":"b","number":14,"chapter":"5","topic":"government","level":"C3","stem":"In Parliament, an MP asks a minister to explain how a policy was funded. Which function is illustrated?","options":["Judicial interpretation","State land administration","Parliamentary scrutiny of the executive","Election of the Yang di-Pertuan Agong"],"answer":"C","explain":"议员要求部长解释经费使用，是国会对行政的质询与问责。scrutiny 是检查施政、财务和政策理由的功能。","distractors":"A 解释法律由法院承担；B 是州层面的土地行政事项；D 是另一套宪政程序。"},{"id":"b-15","set":"b","number":15,"chapter":"8","topic":"diplomacy","level":"C3","stem":"A delegation seeks a forum to discuss regional economic integration with neighbouring Southeast Asian countries. Which forum best matches?","options":["UNIFIL","ASEAN","Commonwealth Games","UNESCO World Heritage Committee"],"answer":"B","explain":"neighbouring Southeast Asian countries 加 regional economic integration 锁定 ASEAN 的区域平台。题意问适合讨论的 forum，并非要求选一条贸易规则。","distractors":"A 是联合国黎巴嫩维和；C 属体育交流；D 聚焦世界遗产。"},{"id":"b-16","set":"b","number":16,"chapter":"2","topic":"festival","level":"C4","stem":"A class survey describes traditions in three households from a wider ethnic community. Which use of the survey is best supported?","options":["Treat the responses as a complete list of the community’s practices.","Estimate the share of all households practising each tradition.","Describe the observed practices and attribute them to the households interviewed.","Assign a religious affiliation to each person in the community."],"answer":"C","explain":"三户的回答构成小样本观察。可描述发生了什么以及谁报告了它，是否代表更大群体需要另行观察或抽样。","distractors":"A 当成完整清单；B 推断总体比例；D 直接为所有人赋予宗教身份，都超出样本支持的范围。"},{"id":"b-17","set":"b","number":17,"chapter":"6","topic":"digital","level":"C4","stem":"A firm automates production, raises output and reports a need for new skills. Which analysis follows?","options":["Higher productivity and a need for reskilling can arise from the same change.","Higher output shows that training is complete.","A skills gap means automation had no productive effect.","Employment and productivity must move together in every case."],"answer":"A","explain":"自动化可使同样投入产出更多，同时任务变更也会产生维护、编程或操作培训需求。产出结果和劳动力调整需求可以并存。","distractors":"B 把产出当作培训已完成；C 以技能缺口否认生产率提升；D 写成普遍的同步关系。"},{"id":"b-18","set":"b","number":18,"chapter":"9","topic":"future","level":"C4","stem":"A smart waste system reduces unnecessary collection trips, yet several neighbourhoods cannot report problems online. What should an evaluation distinguish?","options":["Vehicle efficiency and the size of the overall waste budget.","Operational efficiency and the accessibility of the reporting channel.","App adoption rates and the programme’s publicity.","The reported volume of problems and staff training hours alone."],"answer":"B","explain":"少跑无用收运趟数是 operational efficiency，居民是否能线上报告属于 public service accessibility。评价要记录两类结果并看覆盖群体。","distractors":"A 只聚焦车辆和预算；C 措施的传播不等于居民联络可达；D 报件量与培训工时也不足以判断谁被排除。"},{"id":"b-19","set":"b","number":19,"chapter":"3","topic":"sharedlanguage","level":"C4","stem":"A campus has clear Malay notices, but a receptionist repeatedly mocks a student’s accent. Which judgement is best supported?","options":["Publishing a common notice proves that all communication is respectful.","Accent differences determine whether a notice is accurate.","Better public notices will automatically change every interaction.","Common-language access and respectful interaction must both be assessed."],"answer":"D","explain":"清晰的公共告示和对口音的尊重属于不同考查维度。前者保证共同信息渠道；后者要从实际互动行为看。","distractors":"A 把书面告示当成行为证据；B 未建立口音与告示准确性的因果；C 假设告示能自动改变每次互动。"},{"id":"b-20","set":"b","number":20,"chapter":"7","topic":"sites","level":"C4","stem":"Two sites have decorative lanterns in tourist photographs. One is described as a temple with an active festival tradition. What evidence would best establish the significance of the lanterns?","options":["Information on their use during the festival and how participants explain that use.","A comparison of lantern materials and shapes at both sites.","Attendance figures for several festival weekends.","The frequency and prominence of the lanterns in tourism promotions."],"answer":"A","explain":"题干问灯笼在活跃节庆中的意义，最直接的证据来自具体用法和参与者解释，而非只看照片中相似的造型。","distractors":"B 说明物理相似或差异；C 量化活动参与；D 量化曝光，都无法单独解释文化意义。"},{"id":"c-01","set":"c","number":1,"chapter":"1","topic":"history","level":"C1","stem":"Which city was an important trading port under a Malay sultanate and was captured by the Portuguese in 1511?","options":["George Town","Melaka","Kuching","Kuala Lumpur"],"answer":"B","explain":"1511 及葡萄牙占领是 Melaka 的强识别线索。其港口位于重要海上贸易通道，历史课件用这一事件串起殖民时期。","distractors":"A 容易因同属海峡历史城镇列名而混淆；C 位于砂拉越；D 是后来的首都和内陆城市发展案例。"},{"id":"c-02","set":"c","number":2,"chapter":"7","topic":"sites","level":"C1","stem":"In which area is Chin Swee Caves Temple located?","options":["Genting Highlands","Cameron Highlands","Putrajaya","Semporna"],"answer":"A","explain":"记 Genting Highlands 与 Chin Swee、九层塔、山地环境一起出现。区域名称容易混淆时，先用建筑线索找目的地。","distractors":"B 是茶园高地；C 对应粉红清真寺和湖；D 与沙巴海岛潜水相连。"},{"id":"c-03","set":"c","number":3,"chapter":"2","topic":"festival","level":"C1","stem":"Which festival follows the end of Ramadan?","options":["Thaipusam","Gawai Dayak","Eid al-Fitr","Deepavali"],"answer":"C","explain":"Ramadan 是斋月，其结束后庆祝 Eid al-Fitr，在马来西亚也常见 Hari Raya Aidilfitri 这个说法。","distractors":"A 对应印度教朝圣；B 是砂拉越丰收节；D 是灯节。"},{"id":"c-04","set":"c","number":4,"chapter":"4","topic":"arts","level":"C1","stem":"Which instrument is introduced as a plucked string instrument associated with Sarawak?","options":["Kompang","Serunai","Gong","Sape"],"answer":"D","explain":"Sape 的主要辨识特征是拨弦，并作为砂拉越原住民音乐案例。题干同时给了器乐类型和地区。","distractors":"A 和 C 主要通过击打发声；B 为吹奏乐器。仅根据熟悉的传统乐器名称容易误选。"},{"id":"c-05","set":"c","number":5,"chapter":"5","topic":"government","level":"C1","stem":"What is the usual term of office of the Yang di-Pertuan Agong?","options":["Three years","Five years","Seven years","Ten years"],"answer":"B","explain":"课件明确给出任期通常五年，由九位马来统治者中选举产生。把任期和产生方式一起记可避免同其他政治职务混淆。","distractors":"A、C、D 都改变了课程给出的年数。只有 B 对应最高元首的通常任期。"},{"id":"c-06","set":"c","number":6,"chapter":"3","topic":"languageuse","level":"C2","stem":"What makes a variety of Malay a regional dialect in the course examples?","options":["It has replaced Malay as the national language.","It must always use Jawi.","Each use has to alternate Malay and English.","It shows patterns of pronunciation or vocabulary associated with a region."],"answer":"D","explain":"regional dialect 的判断看地区相关的语音、词汇等规律。使用者可以因场合调节地方变体和标准语。","distractors":"A 混淆制度地位；B 混淆口语变体和书写系统；C 是语码切换的另一种情形。"},{"id":"c-07","set":"c","number":7,"chapter":"5","topic":"government","level":"C2","stem":"Why are both a Federal List and a State List used?","options":["They make each federal law require a state referendum.","They distinguish which matters are assigned to federal and state legislative authority.","They sort laws by how recently they were passed.","They specify who may serve as a senator in each constituency."],"answer":"B","explain":"联邦制靠清单分配不同层级的立法权限；联邦和州清单分别规定不同的事项。另有共同清单处理可能重叠的领域。","distractors":"A、D 更换成投票或资格规则；C 将按职权分类误写成按时间排列。"},{"id":"c-08","set":"c","number":8,"chapter":"6","topic":"economy","level":"C2","stem":"Why can a rise in exports coincide with economic problems in some regions?","options":["Export gains and access to jobs or infrastructure can be distributed unevenly.","Export growth measures the same outcomes as regional inclusion.","Export earnings are automatically shared in equal amounts among states.","Export growth proves that incomes have fallen everywhere else."],"answer":"A","explain":"全国出口是总量指标，岗位、工资与基础设施是区域层面指标。总量增长能与区域不平衡同时存在，需分别看空间分布。","distractors":"B 把两个指标等同；C 假定收益自动平分；D 由全国增长反推地区收入必跌。"},{"id":"c-09","set":"c","number":9,"chapter":"8","topic":"diplomacy","level":"C2","stem":"Which statement best distinguishes the Commonwealth from the OIC in the course examples?","options":["Both have international sporting competition as their principal function.","The Commonwealth conducts UN peacekeeping while the OIC sets WTO rules.","The Commonwealth includes education and sporting exchange, while the OIC promotes cooperation among its members on shared concerns.","The Commonwealth and the OIC are parts of the same ASEAN initiative."],"answer":"C","explain":"英联邦案例包括教育、治理与运动会，OIC 案例强调成员合作、团结及人道议题。用目的和实例一起辨认平台。","distractors":"A 把体育套给两者；B 混入联合国和 WTO；D 把不同国际组织合成 ASEAN 项目。"},{"id":"c-10","set":"c","number":10,"chapter":"9","topic":"future","level":"C2","stem":"Why is providing a public service through an app only one step toward digital inclusion?","options":["Digital inclusion is already measured completely by the number of apps released.","Digital inclusion depends primarily on graphic design.","Availability and accessibility are the same measure for every user.","People also need workable access to devices, connectivity and the skills to use the service."],"answer":"D","explain":"把服务放到线上是供应条件，居民能否真正使用还取决于接入和能力。题干问 inclusion，应该看不同群体进入服务的门槛。","distractors":"A、C 用上线代替可达；B 只看设计而未考虑设备、网络及技能。"},{"id":"c-11","set":"c","number":11,"chapter":"3","topic":"languageuse","level":"C3","stem":"A tour guide uses formal Malay for a safety briefing, then switches to English to explain an unfamiliar rule to an international visitor. Which description fits?","options":["Code-switching in response to audience needs","The introduction of a new Malay script","A change in the legal status of English","The replacement of a regional dialect with a costume tradition"],"answer":"A","explain":"guide 根据听众的理解和场合调整语码，以便传达规则。切换已有语言并不会改变书写、语言地位等其他维度。","distractors":"B 混入文字体系；C 从一个互动推断国家身份；D 将语言调整与服饰文化错连。"},{"id":"c-12","set":"c","number":12,"chapter":"4","topic":"heritage","level":"C3","stem":"A cultural centre wants to preserve how a batik motif is produced and passed on. Which item should it record?","options":["Only the sale price of the finished fabric","A tourist map showing the building","A practitioner demonstrating each stage and explaining how learners practise it","An inventory number without production notes"],"answer":"C","explain":"保护活态技艺要记录方法、选择与教学过程。成品信息可以辅助，但制作示范最贴合如何传习这个目标。","distractors":"A、B、D 分别记录价格、地点及编号，缺少实际操作知识。"},{"id":"c-13","set":"c","number":13,"chapter":"6","topic":"economy","level":"C3","stem":"A port receives crude oil and stores it before transporting it to a refinery. Which stage of the oil and gas chain does this illustrate?","options":["Upstream","Midstream","Downstream","Retail distribution"],"answer":"B","explain":"题干的动词是 stores 和 transports，原油正在前往炼厂，对应中游运输与储存；炼制发生在下一环节。","distractors":"A 是勘探和开采；C 是加工分销；D 强调向终端零售市场供货。"},{"id":"c-14","set":"c","number":14,"chapter":"7","topic":"tourism","level":"C3","stem":"A destination wants international Muslim travellers to feel better informed about suitable dining. Which step most directly meets that aim?","options":["Advertise the size of the airport.","Give every dining outlet the same style of decoration.","Group restaurants by seating capacity only.","Give clear information about halal options at relevant outlets."],"answer":"D","explain":"首要目标是获得可用饮食信息；标明 halal 选项让旅客可以提前选择，直接改善 Muslim-friendly tourism 体验。","distractors":"A、B、C 的信息有各自用途，但与是否找到合适餐饮的判定条件脱节。"},{"id":"c-15","set":"c","number":15,"chapter":"9","topic":"future","level":"C3","stem":"A city wants to reduce excess electricity use in public buildings by using green technology. Which measure best addresses the stated goal?","options":["Replace indoor lighting with more efficient systems and monitor building energy use.","Digitise the staff directory while retaining existing lighting.","Count the number of new public buildings.","Use a new website to promote the city’s attractions."],"answer":"A","explain":"节能技术与能耗监测一起，让运营者能检验公用建筑是否减少用电。技术应针对目标函数，例如把能耗作为直接指标。","distractors":"B、C、D 可改善其他工作或提供信息，但没有作用于建筑耗电的机制。"},{"id":"c-16","set":"c","number":16,"chapter":"1","topic":"geography","level":"C4","stem":"A museum explains Melaka’s trading growth using its location beside a major sea route. A student says location alone explains every trading success. What is the best evaluation?","options":["The claim is fully established by locating Melaka on a map.","A strait guarantees equal trading activity at all ports along it.","Location supports an explanation of access to shipping, while other economic and historical evidence is needed for broader claims.","The presence of a trading route establishes that no local institutions mattered."],"answer":"C","explain":"地理位置能说明船舶可达性及区位优势。“解释全部”则需要商贸制度、港口组织、政治经济等额外证据。","distractors":"A、B、D 都把区位因素当作充分解释，无法从一项地理线索推出其余因素的作用。"},{"id":"c-17","set":"c","number":17,"chapter":"2","topic":"cohesion","level":"C4","stem":"A survey shows strong support for a shared national celebration and wide variation in home customs. Which conclusion can both results support?","options":["The celebration causes families to reduce cultural differences.","Shared public participation can exist alongside varied household customs.","The home customs explain why attendance is unequal.","Attitudes toward the celebration measure every aspect of national belonging."],"answer":"B","explain":"可直接从调查说共同活动受到支持，同时家庭文化保有多样性。与样卷的 shared society 主题一致，但统计没有建立因果。","distractors":"A、C 引入未测量的因果；D 将单一态度视为国家归属的完整指标。"},{"id":"c-18","set":"c","number":18,"chapter":"5","topic":"government","level":"C4","stem":"A student claims that because a policy affects the whole country, every part of it must be on the Federal List. Which example best tests that reasoning?","options":["Currency used nationwide","Foreign affairs with other countries","Defence applying across the federation","Public health and sanitation addressed through concurrent powers"],"answer":"D","explain":"public health and sanitation 的题例能反驳“全国影响就只有联邦清单”这种机械归类。应按课程所列具体事项核对权限。","distractors":"A、B、C 本身就是联邦清单的典型例子，不能用来检验是否存在共同权限的反例。"},{"id":"c-19","set":"c","number":19,"chapter":"8","topic":"diplomacy","level":"C4","stem":"A news brief cites a Malaysian disaster rescue deployment and states that it must be a UN peacekeeping mission. Which distinction best corrects the inference?","options":["Emergency search and rescue responds to a disaster; peacekeeping is organised under a conflict-related mandate.","Any cross-border assistance is governed by a trade agreement.","Rescue work and peacekeeping can be differentiated by the aircraft used.","The scale of the mission proves which diplomatic forum supervised it."],"answer":"A","explain":"先辨任务目的与授权。灾害搜救针对突发灾害，维和围绕冲突与相关任务授权安排；跨境的共同点不足以给任务定类。","distractors":"B 误把参与领域归为贸易；C、D 用设备或规模取代目的和授权。"},{"id":"c-20","set":"c","number":20,"chapter":"9","topic":"future","level":"C4","stem":"A smart bus system reduces average waiting time, but elderly passengers report difficulty using the app. Which evaluation is most complete?","options":["Compare app downloads between operators and omit trip outcomes.","Treat shorter waits as proof of universal access.","Measure both travel efficiency and access for different groups, then consider non-app channels.","Use app age ratings as the principal sustainability indicator."],"answer":"C","explain":"智慧出行的收益和包容性可能不同步。评估候车改善的同时应看有困难的群体是否得到服务，例如加站牌或热线。","distractors":"A 删去实际出行结果；B 以平均值代替每组结果；D 借用应用商店指标，不能衡量普遍可达性。"},{"id":"d-01","set":"d","number":1,"chapter":"2","topic":"indigenous","level":"C1","stem":"Which community and region are paired correctly in the course examples?","options":["Iban — Sabah","Kelabit — Peninsular Malaysia","Kadazan-Dusun — Sabah","Senoi — Sarawak"],"answer":"C","explain":"Kadazan-Dusun 是沙巴课件中的代表群体。记配对时先分半岛、沙巴和砂拉越，再记节庆与文化活动。","distractors":"A、B 都应联到砂拉越；D Senoi 属半岛 Orang Asli 的分类。"},{"id":"d-02","set":"d","number":2,"chapter":"3","topic":"sharedlanguage","level":"C1","stem":"Which language is identified as Malaysia’s national language in the course?","options":["English","Mandarin","Tamil","Bahasa Melayu"],"answer":"D","explain":"Bahasa Melayu 是课件所述国语，也是重要共通沟通语。制度地位和家庭、商业或教育场景中的使用要分别记忆。","distractors":"A、B、C 都在马来西亚被使用，但题干所问的国语称谓对应 D。"},{"id":"d-03","set":"d","number":3,"chapter":"4","topic":"arts","level":"C1","stem":"Which traditional form is described as Malay dance theatre?","options":["Mak Yong","Wayang Kulit","Sape performance","Songket weaving"],"answer":"A","explain":"Mak Yong 融合舞蹈、表演和音乐，课件以 dance theatre 为识别。题干问艺术形式而非器乐和织造。","distractors":"B 是皮影戏；C 是拨弦乐器演奏；D 是织锦工艺。"},{"id":"d-04","set":"d","number":4,"chapter":"8","topic":"diplomacy","level":"C1","stem":"Which mission in Lebanon is associated with Malaysia’s MALBATT contingent?","options":["ASEAN Summit","UNIFIL","RCEP","OIC Summit"],"answer":"B","explain":"MALBATT 是马来西亚在联合国驻黎巴嫩临时部队 UNIFIL 中参与维和的案例。题干以地点和部队同时定位。","distractors":"A 和 D 是国际组织峰会，C 是区域贸易协定。"},{"id":"d-05","set":"d","number":5,"chapter":"9","topic":"future","level":"C1","stem":"Which SDG is specifically called Climate Action?","options":["SDG 4","SDG 9","SDG 11","SDG 13"],"answer":"D","explain":"Climate Action 在课件四例中为 13。可连记 4 教育、9 产业创新基础设施、11 可持续城市与社区、13 气候行动。","distractors":"A、B、C 都是实际目标编号，但其对应名称不同。"},{"id":"d-06","set":"d","number":6,"chapter":"1","topic":"history","level":"C2","stem":"Why is 16 September 1963 significant in the history of Malaysia?","options":["It marks Malaysia’s formation with Malaya, Sabah, Sarawak and Singapore.","It marks the Independence of the Federation of Malaya before that expansion.","It marks the establishment of the first Melaka Sultanate.","It marks Singapore’s separation from the federation."],"answer":"A","explain":"1963 年 9 月 16 日记录的是马来西亚成立，关键变化在国家组成。1957 独立和 1965 分离属于相邻但不同的时间点。","distractors":"B 属 1957；C 属早期港口历史；D 属 1965。"},{"id":"d-07","set":"d","number":7,"chapter":"5","topic":"government","level":"C2","stem":"What distinguishes the roles of the courts and the federal executive?","options":["Courts write the national budget and the executive hears appeals.","Courts implement sector policies while the executive settles all legal disputes.","Courts interpret and apply the law, while the executive administers government and implements policy.","Courts and the executive elect the lower house together."],"answer":"C","explain":"用主体和动词区分。Courts interpret and apply laws；executive 实施法律政策并管理政府事务。","distractors":"A、B 对调功能；D 把选举下议院误归这两个机构。"},{"id":"d-08","set":"d","number":8,"chapter":"6","topic":"digital","level":"C2","stem":"Why might a small firm adopt digital tools and still need to invest in staff training?","options":["Digital systems affect only how products are advertised.","Digital adoption changes the tasks staff perform and can create a need for new skills.","Staff capability becomes irrelevant once tools are purchased.","Adoption proves every previous skill has been replaced in every role."],"answer":"B","explain":"数字化收益取决于员工实际操作和调整流程。效率提升常伴随岗位内容改变，因此培训有助于把新工具变成实际能力。","distractors":"A 将用途限定得太窄；C 把设备投入当作能力；D 夸大为已有技能全部失效。"},{"id":"d-09","set":"d","number":9,"chapter":"7","topic":"tourism","level":"C2","stem":"What makes a trip an example of healthcare tourism in the lecture?","options":["The travel plan is led by cultural sightseeing.","The visitor participates in an academic exchange.","The main activity is shopping for local foods.","The visitor travels primarily to obtain treatment, screening or wellness care."],"answer":"D","explain":"先看旅行动机。Healthcare tourism 可以和购物、文化体验同时出现，关键是主要目的为照护、治疗、筛查或康养服务。","distractors":"A 是观光；B 为教育旅游；C 偏美食或购物体验。"},{"id":"d-10","set":"d","number":10,"chapter":"9","topic":"future","level":"C2","stem":"What is the difference between the 13th Malaysia Plan and the SDGs in the course?","options":["The first provides a medium-term national development framework; the second are global sustainable development goals.","The first is a UN peacekeeping mission; the second are an economic trade agreement.","Both are the same legal programme administered by ASEAN.","The first is a set of building techniques, while the second describes only one environmental problem."],"answer":"A","explain":"课件的 13MP（2026–2030）是国家发展规划，SDGs 提供全球目标框架。国家可以把相关 SDGs 方向纳入本国规划。","distractors":"B、C 混淆机构与政策；D 把国家规划缩成建筑，把 17 个目标缩成单一环境措施。"},{"id":"d-11","set":"d","number":11,"chapter":"2","topic":"festival","level":"C3","stem":"A university dinner welcomes students from many communities. Organisers want guests to decide which dishes suit their dietary practices. What is the best step?","options":["Assign a menu to each guest based on their surname.","List ingredients and relevant dietary information clearly, and invite guests to share needs.","Infer dietary rules from the languages spoken by guests.","Give every dish a festival label instead of ingredient details."],"answer":"B","explain":"给出成分与饮食信息，再让当事人表达需求，能同时支持选择和尊重个人实践。这是把文化多样性落实到组织细节。","distractors":"A、C 用群体线索推断个体；D 的节日标签不能回答具体食材或饮食条件。"},{"id":"d-12","set":"d","number":12,"chapter":"3","topic":"sharedlanguage","level":"C3","stem":"A flood drill requires every resident to understand the same evacuation map, and organisers also want to recognise community languages. Which approach best meets both aims?","options":["Use decorative headings in many languages and omit the route.","Print a different route for each language group.","Provide a common Malay version with clear graphics and add translated key guidance where useful.","Issue only a list of greetings in several languages."],"answer":"C","explain":"共通马来语与一致图示保证关键路径一致，多语补充提高理解并承认社区语言。两个目标应同时落实在可用信息上。","distractors":"A、D 缺少撤离指示；B 让同一公共行动出现不同路线，破坏共同指引。"},{"id":"d-13","set":"d","number":13,"chapter":"4","topic":"heritage","level":"C3","stem":"A label needs to explain why a forest park restored through long-term scientific work may be treated as cultural heritage. What should it emphasise?","options":["The significance of the knowledge, practices and history of restoration.","The assumption that all forests are cultural heritage.","The number of leaves visible in one photograph.","The lack of human action in every restored ecosystem."],"answer":"A","explain":"FRIM 的课件例子提示分类要看受认可价值。人类科学造林与复育历程体现文化价值；林木外观只是具体场景。","distractors":"B 从个例推广到所有森林；C 记录视觉数量但不解释价值；D 与题干强调的长期科学工作相悖。"},{"id":"d-14","set":"d","number":14,"chapter":"6","topic":"economy","level":"C3","stem":"A district wants young residents to participate in newly available technical jobs. Which measure best supports inclusive growth?","options":["Expand advertising about national growth only.","Build a tourist facility without considering local jobs.","Provide generic seminars without checking what employers need.","Offer job-linked TVET with accessible entry for residents in the district."],"answer":"D","explain":"包容性增长既看岗位创造，也看本地群体能否进入。面向实际岗位的 TVET 降低技能错配，便于本地居民参与。","distractors":"A 只提供信息；B 可能带来经济活动但未对准本地参与；C 与岗位需求脱节。"},{"id":"d-15","set":"d","number":15,"chapter":"7","topic":"sites","level":"C3","stem":"Which pair of locations should a student use to compare a lakeside Islamic dome and a mountain-setting Buddhist-Taoist-inspired pagoda?","options":["Batu Caves and Thean Hou Temple","Putra Mosque and Chin Swee Caves Temple","Thean Hou Temple and Putra Mosque","Chin Swee Caves Temple and Batu Caves"],"answer":"B","explain":"同时比两组描述。Putra Mosque 对应湖畔伊斯兰穹顶，Chin Swee 对应山地九层塔。英文读题可先分别圈 lakeside 和 pagoda。","distractors":"A、C、D 每组至少有一处缺少题干指定特征，次序与宗教线索也不齐。"},{"id":"d-16","set":"d","number":16,"chapter":"1","topic":"history","level":"C4","stem":"A textbook caption says that Singapore’s later departure establishes that it was never a member of Malaysia. Which reasoning problem is present?","options":["It uses one observation about geography to infer church architecture.","It mistakes independence for the approval of a trade agreement.","It treats a later change in membership as evidence about a different, earlier period.","It assumes all members gained independence in 1965."],"answer":"C","explain":"先按时间分别判断：新加坡参与马来西亚 1963 年成立，1965 年分离。后来的状态改变不能修改较早的成员状态。","distractors":"A、B、D 都未精准指出题目把“后来离开”倒推成“从未加入”的逻辑问题。"},{"id":"d-17","set":"d","number":17,"chapter":"5","topic":"government","level":"C4","stem":"State and federal agencies cooperate on a public-health programme. A report concludes that state agencies must therefore control every national health institution. What is the strongest criticism?","options":["Cooperation on one programme does not establish overall legal or administrative control.","The report should first count how many health workers are employed.","Nationwide impact makes distinctions between agencies irrelevant.","The existence of state offices by itself transfers federal legislative powers."],"answer":"A","explain":"项目合作只是行动证据，权限与控制仍需法律依据和机构安排。即使同一事项可联邦和州协作，不能推广成“州控制每个国家机构”。","distractors":"B 的人数不回答权限；C、D 把全国影响或机构存在误作权力来源。"},{"id":"d-18","set":"d","number":18,"chapter":"8","topic":"diplomacy","level":"C4","stem":"A commentary describes Malaysia’s membership in the WTO and RCEP as duplication. What should it compare before drawing that conclusion?","options":["The number of press photos of each organisation.","The WTO’s global rules function and the scope of RCEP as a regional agreement.","The actors’ personal travel preferences.","Whether both are headquartered in Malaysia."],"answer":"B","explain":"是否重复取决于覆盖范围与制度作用。WTO 提供全球贸易规则框架，RCEP 聚焦区域经济伙伴安排，不能只因都谈贸易就判成一回事。","distractors":"A、C、D 的材料不能说明参与范围、规则层级或协定目标。"},{"id":"d-19","set":"d","number":19,"chapter":"9","topic":"future","level":"C4","stem":"During a pilot, a flood alert app reaches more urban residents but few rural households with weak connectivity. Which conclusion follows most directly?","options":["The pilot demonstrates nationwide resilience on its own.","Urban uptake proves rural households need no disaster information.","Flood risk has decreased wherever the app was installed.","Digital alerts can improve access for some groups, while rural reach still needs additional delivery channels."],"answer":"D","explain":"题干只告诉城市触达和偏远地区接入问题。D 同时承认技术的实际好处，并提出以短信、社区通知等其他渠道补足覆盖的方向。","distractors":"A 从局部覆盖推全国韧性；B 以网络慢推断无需求；C 将收讯能力与洪涝风险下降混为一谈。"},{"id":"d-20","set":"d","number":20,"chapter":"4","topic":"heritage","level":"C4","stem":"Visitor numbers rise after a heritage festival. Which evidence would best tell whether the festival also improved skills transmission?","options":["The share of visitors who bought refreshments.","The number of photographs posted by tourists.","Records of learners returning to practise, receiving feedback and reaching technical milestones.","The total volume of printed programmes."],"answer":"C","explain":"传承关注学习是否持续、技能是否提升。回课、指导与可观察的技术里程碑直接对应这一结果；客流只说明触达。","distractors":"A、B、D 衡量消费或传播，无法说明学员是否掌握了技艺。"},{"id":"e-01","set":"e","chapter":"1","number":1,"topic":"history","level":"C1","stem":"Which commission gathered views in North Borneo and Sarawak on the proposal to form Malaysia?","options":["Reid Commission","Cobbold Commission","Election Commission","Public Services Commission"],"answer":"B","explain":"Cobbold Commission 征询两地居民对组建马来西亚的意见。关键词是 views 与两地名称。","distractors":"Reid 负责独立宪法框架，另两项涉及选举和公共服务。"},{"id":"e-02","set":"e","chapter":"2","number":2,"topic":"cohesion","level":"C1","stem":"Which principle appears in the Rukun Negara?","options":["Free movement of labour","Uniformity of customs","A single language at home","The rule of law"],"answer":"D","explain":"国家原则中的法治对应 Rule of Law。另四项涉及信仰、忠君爱国、宪法及良好行为与道德。","distractors":"劳动力流动属于经济议题，统一习俗和家庭用语都超出了共同国家原则。"},{"id":"e-03","set":"e","chapter":"3","number":3,"topic":"languageuse","level":"C1","stem":"Which pair names the Arabic-derived and Roman writing systems for Malay, in that order?","options":["Jawi and Rumi","Rumi and Jawi","Jawi and Tamil","Rumi and Manglish"],"answer":"A","explain":"Jawi 采用阿拉伯文字衍生字母，Rumi 用罗马字母。题干的 in that order 限定先后。","distractors":"B 颠倒顺序，Tamil 是语言，Manglish 是马来西亚口语英语。"},{"id":"e-04","set":"e","chapter":"6","number":4,"topic":"economy","level":"C1","stem":"Which item is the crop from which palm oil is obtained?","options":["Natural rubber","Petroleum","Oil palm","Tin"],"answer":"C","explain":"Oil palm 是油棕这种作物，果实可加工为 palm oil（棕榈油）。两个英文词的顺序决定指代对象。","distractors":"橡胶来自橡胶树，petroleum 和 tin 属矿产资源。"},{"id":"e-05","set":"e","chapter":"9","number":5,"topic":"future","level":"C1","stem":"Which Malaysian framework names respect, trust and compassion among its six core values?","options":["MyDIGITAL","Malaysia MADANI","JENDELA","Industry 4.0"],"answer":"B","explain":"MADANI 的六项价值还包括可持续、繁荣与创新。题目给出其中三个价值词。","distractors":"MyDIGITAL 推动数字转型，JENDELA 改善联网，工业 4.0 关注生产技术。"},{"id":"e-06","set":"e","chapter":"1","number":6,"topic":"geography","level":"C2","stem":"Why is Putrajaya often mentioned separately from Kuala Lumpur in descriptions of government?","options":["The cities belong to different countries.","Kuala Lumpur is the administrative capital of Sabah.","Putrajaya hosts the federal administration while Kuala Lumpur is the national capital.","Putrajaya is the only federal territory."],"answer":"C","explain":"区别 federal administrative centre 和 national capital。前者是布城，后者是吉隆坡。","distractors":"两地都在马来西亚，直辖区还有纳闽。吉隆坡也没有承担沙巴州首府的角色。"},{"id":"e-07","set":"e","chapter":"4","number":7,"topic":"heritage","level":"C2","stem":"Why can the Niah caves be classified as cultural heritage?","options":["Archaeological remains reveal how people lived there.","A limestone formation always determines cultural status.","A cave used for tourism becomes a historic city.","Forest restoration created the cave system."],"answer":"A","explain":"石器、岩画或墓葬等考古证据可揭示早期人类的生活，这正是 Niah 的文化价值。","distractors":"岩石类型反映地貌，客流量不决定遗产类别，科学造林复育对应 FRIM。"},{"id":"e-08","set":"e","chapter":"5","number":8,"topic":"government","level":"C2","stem":"Why can public sanitation involve both state and federal legislators?","options":["State governments control the entire judiciary.","Federal law automatically turns all sectors into federal matters.","Each ministry elects its own legislature.","The Concurrent List permits legislation at both levels in this area."],"answer":"D","explain":"先定位公共卫生与环境卫生，再核对 Concurrent List。共同清单允许两个层级在权限内立法。","distractors":"法院归属、联邦法优先及部门人事均无法解释立法清单如何分工。"},{"id":"e-09","set":"e","chapter":"8","number":9,"topic":"diplomacy","level":"C2","stem":"How does the Commonwealth Games illustrate Malaysia’s international role?","options":["It establishes tariff schedules.","It builds links among member countries through sport.","It appoints UN peacekeepers.","It settles disputes over regional borders."],"answer":"B","explain":"体育活动把不同成员社会联系起来。吉隆坡承办 1998 年英联邦运动会就是实例。","distractors":"关税是贸易事务，维和部署与边境争议也超出体育活动的功能。"},{"id":"e-10","set":"e","chapter":"9","number":10,"topic":"future","level":"C2","stem":"Why are sensors connected to production machinery an example of Industry 4.0?","options":["They set the legal minimum wage.","They replace the need for all operator training.","They connect physical production to data-driven decisions.","They make all factories public services."],"answer":"C","explain":"传感器连接设备，物联网传回数据，分析结果可以指导生产和维护决策。","distractors":"工资标准、免除培训及工厂归属都没有解释技术怎样改变生产。"},{"id":"e-11","set":"e","chapter":"2","number":11,"topic":"festival","level":"C3","stem":"A class display needs two harvest celebrations, one from Sabah and one from Sarawak, in that order. Which pair fits?","options":["Deepavali and Thaipusam","Gawai Dayak and Kaamatan","Kaamatan and Gawai Dayak","Kaamatan and Eid al-Fitr"],"answer":"C","explain":"沙巴对应 Kaamatan，砂拉越对应 Gawai Dayak。这里要同时满足地区顺序和丰收主题。","distractors":"B 反转地区顺序，A 属于灯节与朝圣节庆，D 后项是开斋节。"},{"id":"e-12","set":"e","chapter":"3","number":12,"topic":"languageuse","level":"C3","stem":"A student wants to correct a teammate’s error privately and allow a graceful revision. Which wording best reflects saving face?","options":["Could we check this figure together before submitting?","Your mistake proves your group is unreliable.","Everyone should hear about your mistake first.","I will keep the wrong number in the report."],"answer":"A","explain":"私下邀请对方一起核对数据，既说明了行动方向，也给对方保留修正机会。","distractors":"B 将错误上升到群体判断，C 扩大难堪，D 让错误继续存在。"},{"id":"e-13","set":"e","chapter":"7","number":13,"topic":"tourism","level":"C3","stem":"A travel writer wants a highland tea landscape in Pahang. Which stop best fits?","options":["Sipadan","Langkawi","Batu Caves","Cameron Highlands"],"answer":"D","explain":"彭亨州、高地与茶园三个线索共同指向 Cameron Highlands（金马仑高原）。","distractors":"Sipadan 以潜水著称，Langkawi 属吉打，Batu Caves 是雪兰莪的宗教地点。"},{"id":"e-14","set":"e","chapter":"9","number":14,"topic":"future","level":"C3","stem":"A town wants to adapt to recurring flash floods. Which action targets the immediate climate hazard?","options":["Launch a business registration app.","Improve drainage and neighbourhood flood warnings.","Train firms in export accounting.","Subsidise energy-efficient light bulbs."],"answer":"B","explain":"排水减轻积水，预警帮助居民提前行动，二者直接降低洪涝带来的损失，属于适应措施。","distractors":"节能照明偏向减排，注册服务和会计培训未针对洪涝风险。"},{"id":"e-15","set":"e","chapter":"4","number":15,"topic":"arts","level":"C3","stem":"A stage director needs the sound of tuned percussion played by an ensemble. Which performers should be booked?","options":["A solo sape player","A batik maker","A Gamelan group","A woodcarving class"],"answer":"C","explain":"Tuned percussion 和 ensemble 同时指向甘美兰合奏。","distractors":"Sape 是拨弦乐器，蜡染与木雕属于工艺，均不满足打击乐合奏条件。"},{"id":"e-16","set":"e","chapter":"1","number":16,"topic":"geography","level":"C4","stem":"Two exhibits both show water routes. One shows traffic along Melaka’s west coast. The other shows the sea between the peninsula and Borneo. Which labels distinguish them?","options":["South China Sea for both","Strait of Malacca for both","South China Sea, then Strait of Malacca","Strait of Malacca, then South China Sea"],"answer":"D","explain":"先看方位。马六甲西岸航线经过马六甲海峡，半岛与婆罗洲隔南海相望。","distractors":"同一标签解释不了两个位置，C 保留两个地名却把次序颠倒。"},{"id":"e-17","set":"e","chapter":"6","number":17,"topic":"economy","level":"C4","stem":"A plantation raises output after mechanisation, yet smallholders report higher certification expenses. Which comparison captures both effects?","options":["Measure productivity gains and compliance costs separately.","Use total output as the measure of each farmer’s net income.","Use certification fees as the only measure of productivity.","Assume all farms earn an equal share of export sales."],"answer":"A","explain":"机械化作用于产量或单位投入产出，认证支出影响净收益。两项指标要分别测量。","distractors":"B 直接把总产量当个人收入，C 只看成本，D 另加了平均分配的前提。"},{"id":"e-18","set":"e","chapter":"7","number":18,"topic":"sites","level":"C4","stem":"A photographer compares a hill behind a pagoda with a limestone chamber containing a shrine. Why is the chamber a stronger example of landform as worship space?","options":["It is visited only once a year.","The natural chamber physically contains the shrine.","Every hilltop building is built inside a cave.","A photograph can establish the faith of every visitor."],"answer":"B","explain":"洞内神龛显示天然空间直接承载礼拜活动。山景可以只是塔的视觉背景。","distractors":"A 添加参观频率，C 将山地和洞室混同，D 从照片推断所有人的信仰。"},{"id":"e-19","set":"e","chapter":"8","number":19,"topic":"diplomacy","level":"C4","stem":"Two reports mention international cooperation. One describes earthquake rescue by SMART, the other monitoring in Lebanon by MALBATT. Which evidence distinguishes their roles?","options":["Both teams crossed borders.","Both involved trained personnel.","Their mandates concern emergency relief and peacekeeping respectively.","Each used transport equipment."],"answer":"C","explain":"行动目的能区分任务。SMART 搜救灾民，MALBATT 在 UNIFIL 框架下执行维和任务。","distractors":"跨境、专业人员与运输工具是共同条件，无法单独判断任务性质。"},{"id":"e-20","set":"e","chapter":"9","number":20,"topic":"future","level":"C4","stem":"A city’s electricity use falls after new lighting, but storm damage increases. Which conclusion fits the indicators?","options":["The lighting increased storm frequency.","Electricity savings establish full climate resilience.","Both results measure education access.","Energy efficiency and resilience to extreme weather require separate assessment."],"answer":"D","explain":"节能看用电量，韧性看面对极端天气时的损失和恢复。同一城市的两项指标可向不同方向变化。","distractors":"A 增加因果推断，B 用单项节能结果代表全部韧性，C 误配教育指标。"},{"id":"f-01","set":"f","chapter":"1","number":1,"topic":"geography","level":"C1","stem":"Which pair correctly matches Malaysia’s highest peak and longest river with their states?","options":["Kinabalu in Sabah and Rajang in Sarawak","Kinabalu in Sarawak and Rajang in Sabah","Kinabalu in Kedah and Rajang in Perak","Kinabalu in Johor and Rajang in Pahang"],"answer":"A","explain":"最高峰 Mount Kinabalu 在沙巴，最长河 Rajang River 在砂拉越，两者都位于东马。","distractors":"B 颠倒两个州，C、D 的州都在马来半岛。"},{"id":"f-02","set":"f","chapter":"2","number":2,"topic":"festival","level":"C1","stem":"Which festival is commonly called the Festival of Lights in the course?","options":["Kaamatan","Thaipusam","Deepavali","Gawai Dayak"],"answer":"C","explain":"Deepavali 又称灯节，核心线索是 lights。","distractors":"Kaamatan 与 Gawai Dayak 都有丰收主题。Thaipusam 联系 Lord Murugan 与朝圣活动。"},{"id":"f-03","set":"f","chapter":"4","number":3,"topic":"arts","level":"C1","stem":"Which term names traditional Malay woodcarving?","options":["Zapin","Ukiran kayu","Songket","Wayang Kulit"],"answer":"B","explain":"Ukiran kayu 是木雕，可见于木建筑部件与日用物件。","distractors":"Zapin 是舞蹈，Songket 是织锦，Wayang Kulit 是皮影戏。"},{"id":"f-04","set":"f","chapter":"5","number":4,"topic":"government","level":"C1","stem":"Which body is known as the Dewan Negara?","options":["The Cabinet","The lower house","The Federal Court","The Senate"],"answer":"D","explain":"Dewan Negara 是上议院（Senate），参与审议法案并体现多方代表性。","distractors":"Dewan Rakyat 是民选下议院，内阁主管行政，联邦法院承担司法职能。"},{"id":"f-05","set":"f","chapter":"9","number":5,"topic":"future","level":"C1","stem":"Which initiative is most closely associated with supporting early-stage start-ups in the youth examples?","options":["Cradle Fund","UNIFIL","RCEP","The Concurrent List"],"answer":"A","explain":"课件将 Cradle Fund 与创业初期的资金和支持联系起来，题干线索是 early-stage start-ups。","distractors":"UNIFIL 是维和任务，RCEP 是贸易协定，共同清单涉及立法权限。"},{"id":"f-06","set":"f","chapter":"1","number":6,"topic":"history","level":"C2","stem":"Why was Melaka described as an entrepôt?","options":["It supplied only its own local market.","Merchants could exchange and redistribute goods along maritime routes.","It became a federal territory in 1963.","It housed the highest peak on Borneo."],"answer":"B","explain":"转口港连接不同航路。商人在此交换、集散和转运商品，贸易往来也促进文化交流。","distractors":"本地消费无法说明跨区转运。联邦直辖区和婆罗洲山峰与港口功能无关。"},{"id":"f-07","set":"f","chapter":"3","number":7,"topic":"languageuse","level":"C2","stem":"What distinguishes Manglish from code-switching?","options":["One is a writing system and the other is a law.","Both are names for the same alphabet.","Manglish is a colloquial English variety, while switching describes alternation between codes.","Manglish is a festival and switching is a greeting."],"answer":"C","explain":"Manglish 是语言变体，code-switching 描述交谈者切换语言或语码的行为。","distractors":"Jawi、Rumi 才属于文字系统。法律、节庆和问候都无法说明这两个语言学概念。"},{"id":"f-08","set":"f","chapter":"6","number":8,"topic":"economy","level":"C2","stem":"What distinguishes a dual economy from a simple urban-rural map?","options":["Factories and farms must occupy different states.","One activity must have disappeared before another begins.","Each state chooses a separate currency.","Traditional and modern production can coexist and differ in technology or productivity."],"answer":"D","explain":"二元经济关注生产方式、技术和生产率。同一地区也可能同时存在小规模手工生产和现代自动化企业。","distractors":"地域分离和先后替代都不是共存的必要条件，货币种类也无法说明生产方式。"},{"id":"f-09","set":"f","chapter":"7","number":9,"topic":"tourism","level":"C2","stem":"Why may a field course and a medical screening trip to the same city belong to different tourism categories?","options":["Their main purposes differ even if their destination is shared.","Only overseas trips have a purpose.","The cheapest service sets the category.","A city can offer only one type of tourism."],"answer":"A","explain":"分类依据是 primary purpose。课程交流重在学习，医疗行程主要为诊疗或筛查。","distractors":"价格、是否出国和城市名称无法单独反映出行目的。"},{"id":"f-10","set":"f","chapter":"9","number":10,"topic":"future","level":"C2","stem":"Why are SDG 11 and SDG 13 both relevant to a coastal city?","options":["They both set examination grades.","One covers sustainable settlements and the other covers climate action.","They require the same indicator in every city.","They are two Malaysian ministries."],"answer":"B","explain":"SDG 11 关注城市与社区的可持续性，SDG 13 关注减缓与适应气候变化。沿海城市同时面临两类任务。","distractors":"两个目标具有不同侧重点。考试成绩和部门名称都与这组全球发展目标无关。"},{"id":"f-11","set":"f","chapter":"2","number":11,"topic":"cohesion","level":"C3","stem":"A campus plans a programme to reduce stereotypes and build trust over time. Which design most directly supports both aims?","options":["Separate activities for each community with no exchange","A single survey measuring attendance","A requirement that everyone adopt one family custom","Mixed teams solving a community problem together over several weeks"],"answer":"D","explain":"共同任务和持续互动使成员有机会修正刻板印象、建立相互信任，符合社会凝聚力的形成机制。","distractors":"A 缺少接触，B 只测人数，C 把文化一致当成合作条件。"},{"id":"f-12","set":"f","chapter":"4","number":12,"topic":"heritage","level":"C3","stem":"A curator wants a pair of Malaysian natural World Heritage properties. Which pair fits?","options":["Niah and Lenggong","FRIM and George Town","Kinabalu Park and Gunung Mulu National Park","Melaka and Niah"],"answer":"C","explain":"课件列出的两处自然类项目分别位于沙巴与砂拉越，价值涉及生态、生物多样性及自然地貌。","distractors":"Niah、Lenggong 看考古，FRIM 看科学复育，马六甲和乔治市看文化与历史。"},{"id":"f-13","set":"f","chapter":"8","number":13,"topic":"diplomacy","level":"C3","stem":"A delegation proposes talks that respect neighbours’ sovereignty and leave domestic policy decisions with each state. Which principle guides that last condition?","options":["Non-interference","Tariff harmonisation","Collective ownership of land","Currency union"],"answer":"A","explain":"保留各国国内决策权对应不干涉（non-interference），尊重主权是相关外交原则。","distractors":"关税、土地所有权和货币安排是特定政策领域，未概括题干中的主权关系。"},{"id":"f-14","set":"f","chapter":"9","number":14,"topic":"future","level":"C3","stem":"An agency wants to use technology to improve access to government services. Which project most directly fits MyDIGITAL’s digital government objective?","options":["Increase the number of hiking trails.","Integrate online applications and status tracking across departments.","Expand rubber cultivation without changing public services.","Sponsor a dance competition without an online service."],"answer":"B","explain":"将申请与进度查询连通，直接改变政府提供公共服务的方式，符合数字政府转型。","distractors":"其余项目分别对应旅游、农业和文化，题干未给出政务流程数字化环节。"},{"id":"f-15","set":"f","chapter":"6","number":15,"topic":"digital","level":"C3","stem":"A village now has fast internet, but sellers struggle to list products and accept digital payments. What is the most targeted next step?","options":["Build another access road to a refinery.","Count mobile towers again.","Provide hands-on e-commerce and payment training.","Discontinue village internet services."],"answer":"C","explain":"已有网络时，瓶颈在技能。实操培训针对上架与支付操作，改善居民实际参与数字市场的能力。","distractors":"基建数量没有衡量具体操作能力，炼厂道路和断网也无法补足技能。"},{"id":"f-16","set":"f","chapter":"1","number":16,"topic":"history","level":"C4","stem":"A student places all four founding territories on a 1963 map and then removes Singapore from that same map because it separated in 1965. Which revision preserves the timeline?","options":["Show all four in 1963 and mark the separation on a 1965 map.","Replace Singapore with Brunei on the 1963 map.","Date the formation of Malaysia to 1957.","Place the separation before the agreement."],"answer":"A","explain":"1963 年最初成员是马来亚、沙巴、砂拉越和新加坡。1965 年分离应体现在之后的时间点。","distractors":"文莱未加入，1957 年是马来亚独立，分离发生在联邦成立之后。"},{"id":"f-17","set":"f","chapter":"3","number":17,"topic":"languageuse","level":"C4","stem":"Two students use less eye contact in a meeting. One cites respect and the other says she is thinking. What inference is supported?","options":["Both must be uninterested.","Eye contact alone proves the same intention.","The students must speak different first languages.","Similar non-verbal behaviour can have different meanings in context."],"answer":"D","explain":"相同的目光行为对应两种自述动机。理解非语言沟通要结合场合与个人解释。","distractors":"A 和 B 强加单一意义，C 从动作外推语言背景，均超出两人的陈述。"},{"id":"f-18","set":"f","chapter":"5","number":18,"topic":"government","level":"C4","stem":"An MP questions a minister, a ministry implements the policy and a court interprets the law. Which account fits all three actions?","options":["They are three stages of appointing a monarch.","They illustrate legislative scrutiny, executive action and judicial interpretation.","They all demonstrate a state’s power over land.","They are three votes in the upper house."],"answer":"B","explain":"质询体现立法机关监督，执行政策归行政机关，解释法律归司法机关。按行动动词逐项匹配。","distractors":"三个场景未涉及元首任命、土地权限或上议院表决。职能分工与联邦层级要分开判断。"},{"id":"f-19","set":"f","chapter":"7","number":19,"topic":"tourism","level":"C4","stem":"An island earns more from diving permits while surveys show reef damage. Which plan best balances the findings?","options":["Increase visitors solely because revenue rose.","Treat reef condition as a direct measure of hotel wages.","Adjust capacity using reef monitoring and track local income alongside it.","Compare only the number of permits printed."],"answer":"C","explain":"收入上升与生态受损可同时发生。用礁区监测调整承载量，同时追踪当地收入，可衡量生态和经济两项结果。","distractors":"只看收入或许可数遗漏生态变化，把礁况等同于工资则混淆指标。"},{"id":"f-20","set":"f","chapter":"9","number":20,"topic":"future","level":"C4","stem":"A report calls a job scheme successful because course enrolment rose. Employers still report a skills mismatch. Which new evidence would best assess the claim?","options":["The number of seats in the training hall","The colour of the programme logo","The total number of advertisements","Graduates’ job placement and how closely their skills meet job requirements"],"answer":"D","explain":"报名人数衡量参与规模。就业去向与岗位技能匹配度直接检验培训能否解决技能错配。","distractors":"场地、标志和广告只能描述投入或宣传，均无法说明学员是否胜任岗位。"},{"id":"g-01","set":"g","chapter":"2","number":1,"topic":"indigenous","level":"C1","stem":"Which pair belongs under the Orang Ulu umbrella in Sarawak?","options":["Kayan and Kenyah","Semai and Temiar","Iban and Semai","Kadazan and Dusun"],"answer":"A","explain":"Kayan、Kenyah 和 Kelabit 都可归入砂拉越的 Orang Ulu。先看地区，再核对集合称谓。","distractors":"Semai 与 Temiar 属半岛 Senoi。Iban 常与砂拉越联系，Semai 来自半岛。Kadazan-Dusun 联系沙巴。"},{"id":"g-02","set":"g","chapter":"7","number":2,"topic":"sites","level":"C1","stem":"Which celebration draws Hindu devotees to Batu Caves in honour of Murugan?","options":["Gawai Dayak","Kaamatan","Thaipusam","Deepavali"],"answer":"C","explain":"Murugan 与黑风洞朝圣这两条线索共同指向大宝森节 Thaipusam。","distractors":"Gawai 和 Kaamatan 分别是砂拉越和沙巴的丰收节。Deepavali 是灯节，题干还给出了特定朝圣活动。"},{"id":"g-03","set":"g","chapter":"7","number":3,"topic":"sites","level":"C1","stem":"Which landmark in the Genting Highlands is associated with a multi-tiered pagoda?","options":["Batu Caves","Chin Swee Caves Temple","Thean Hou Temple","Putra Mosque"],"answer":"B","explain":"云顶高原的清水岩庙以九层塔为识别特征。multi-tiered 意为多层的。","distractors":"黑风洞看石灰岩，天后宫看春节灯笼，布城清真寺看粉红穹顶与湖畔。"},{"id":"g-04","set":"g","chapter":"2","number":4,"topic":"festival","level":"C1","stem":"Which meal is traditionally associated with the gathering of relatives on Chinese New Year’s Eve?","options":["An iftar meal","A harvest thanksgiving meal","A wedding banquet","A reunion dinner"],"answer":"D","explain":"除夕的年夜饭又叫 reunion dinner。reunion 指离家亲属再次团聚。","distractors":"Iftar 指斋月日落后的开斋餐。丰收宴与婚宴分别庆祝收成和婚礼。"},{"id":"g-05","set":"g","chapter":"7","number":5,"topic":"sites","level":"C1","stem":"Which location is known for festive lantern displays during Chinese New Year in Kuala Lumpur?","options":["Thean Hou Temple","Putra Mosque","Batu Caves","Chin Swee Caves Temple"],"answer":"A","explain":"吉隆坡、春节、灯笼三项线索对应天后宫 Thean Hou Temple。","distractors":"布城清真寺坐落湖畔，黑风洞常与大宝森节相连，清水岩庙位于云顶高原。"},{"id":"g-06","set":"g","chapter":"2","number":6,"topic":"festival","level":"C2","stem":"Why might two households both celebrate Chinese New Year while observing different rites?","options":["Their reunion meals belong to separate festivals.","Household traditions can reflect different beliefs and family histories.","The date of the festival determines each household’s beliefs.","A family’s language determines the rites it follows."],"answer":"B","explain":"节日提供共同的团聚时间。家庭信仰与代际经验影响祭祖或其他仪式安排。","distractors":"同一节日可以有多种庆祝方式。日期只能确定节期，家庭语言也不足以判定信仰。"},{"id":"g-07","set":"g","chapter":"3","number":7,"topic":"sharedlanguage","level":"C2","stem":"Why might a community historian conduct interviews in home languages and publish summaries in Malay?","options":["To turn every account into a formal legal record","To determine ethnicity from pronunciation","To preserve local expressions and reach readers across communities","To establish which home language is the oldest"],"answer":"C","explain":"访谈保留家庭用语和故事细节，马来语摘要方便不同社群共享信息。两种语言在这里承担不同功能。","distractors":"访谈没有法律认证程序。口音难以界定族群，判断语言年代还需要历史资料。"},{"id":"g-08","set":"g","chapter":"7","number":8,"topic":"sites","level":"C2","stem":"Why is the rock chamber at Batu Caves important to the visitor experience?","options":["It houses a place of worship within a natural formation.","It supports the tiers of a hilltop pagoda.","It forms the dome of a lakeside mosque.","It provides the main setting for a highland tea estate."],"answer":"A","explain":"神龛设于天然石灰岩洞中。游客在进入洞穴的同时也进入礼拜空间。","distractors":"多层塔对应清水岩庙，湖边穹顶对应布城清真寺，高地茶园对应金马仑。"},{"id":"g-09","set":"g","chapter":"2","number":9,"topic":"indigenous","level":"C2","stem":"Why would an archive index a recording under both “Kelabit” and “Orang Ulu”?","options":["To distinguish a script from a language","To identify the instrument and its materials","To record a festival and its location","To identify a particular community within a broader grouping"],"answer":"D","explain":"Kelabit 标明具体社群，Orang Ulu 用于查找更广的一组社群。双重索引保留两层身份。","distractors":"文字、乐器材料和节庆地点都需要单独的资料字段，这两个词标注社群。"},{"id":"g-10","set":"g","chapter":"2","number":10,"topic":"cohesion","level":"C2","stem":"How does a neighbourhood open house support social cohesion?","options":["It assigns one family custom to the whole neighbourhood.","It creates opportunities for neighbours to interact across traditions.","It introduces a common rule for religious observance.","It links national identity to a single home language."],"answer":"B","explain":"开放门户让不同背景的邻居共同用餐和交流，接触有助于建立熟悉感与信任。","distractors":"活动安排的是共同参与。家庭习俗、信仰实践和家庭语言可各自延续。"},{"id":"g-11","set":"g","chapter":"7","number":11,"topic":"sites","level":"C3","stem":"A curator has a photograph of a rose-coloured dome reflected in a lake. Which detail would best support an identification as Putra Mosque?","options":["A sign for Genting Highlands","An entrance through a limestone chamber","A map pin on the Putrajaya waterfront","A shrine to Murugan"],"answer":"C","explain":"将照片中的粉红色穹顶和湖面与布城的地理位置交叉核对，能提高判断准确度。","distractors":"云顶联系清水岩庙。石灰岩洞及 Murugan 神龛指向黑风洞。"},{"id":"g-12","set":"g","chapter":"3","number":12,"topic":"sharedlanguage","level":"C3","stem":"New students must understand a safety briefing. Parents also want to contribute stories in their home languages. Which plan serves both needs?","options":["Give shared instructions in Malay and offer translated summaries of the stories.","Use a different untranslated briefing for each class.","Translate the title only and leave all instructions in one local dialect.","Replace all family accounts with a single school history."],"answer":"A","explain":"统一的安全说明便利共同理解。家庭故事配译文，能保留各家原声并扩大受众。","distractors":"分班给不同说明容易造成信息差。只翻标题遗漏关键内容，校史也无法代替各家故事。"},{"id":"g-13","set":"g","chapter":"2","number":13,"topic":"festival","level":"C3","stem":"A class is researching ancestor veneration during Chinese New Year. Which interview question would give families room to describe variation?","options":["Which ceremony does every Chinese family perform?","Why do all families follow the same rite?","Which compulsory ritual follows dinner?","What does your family usually do, if anything, to remember ancestors?"],"answer":"D","explain":"开放提问让受访者说出具体做法，也容纳没有相关仪式的家庭，便于比较不同家庭的经验。","distractors":"前三问都预设仪式统一或强制，容易引导受访者顺着提问者的假设作答。"},{"id":"g-14","set":"g","chapter":"2","number":14,"topic":"indigenous","level":"C3","stem":"A Kayan carver and a Kenyah beadworker each contribute one object. How should a gallery credit the works?","options":["Use the craft name in place of each maker’s identity.","Credit each maker and community, then explain their shared Orang Ulu grouping.","Label both makers Kelabit because they share a regional category.","List the two crafts as the defining occupations of all Orang Ulu."],"answer":"B","explain":"先标注作者和各自社群，再解释共同的集合称谓。参观者能同时看到具体贡献与地区联系。","distractors":"只写工艺会漏掉作者。Kelabit 是另一社群，两件展品也无法概括所有人的职业。"},{"id":"g-15","set":"g","chapter":"7","number":15,"topic":"sites","level":"C3","stem":"A guide wants visitors to compare how elevation shapes a temple visit and how a lake frames a mosque. Which pair fits in that order?","options":["Putra Mosque and Batu Caves","Thean Hou Temple and Chin Swee Caves Temple","Chin Swee Caves Temple and Putra Mosque","Batu Caves and Thean Hou Temple"],"answer":"C","explain":"题目要求依次匹配高地寺庙与湖边清真寺。清水岩庙位于云顶，布城清真寺紧邻布城湖。","distractors":"A 把清真寺放在首位，B 和 D 的第二处景点都属于寺庙。"},{"id":"g-16","set":"g","chapter":"2","number":16,"topic":"cohesion","level":"C4","stem":"Students who speak several different home languages report equally strong attachment to Malaysia. Which conclusion fits these responses?","options":["Home-language diversity is compatible with a shared national identity.","The survey shows which language produces the strongest loyalty.","The students must use the same language with relatives.","Their answers establish the cause of national attachment."],"answer":"A","explain":"观察到的是家庭语言不同的学生都表达强烈归属感。这支持文化差异与共同身份并存。","distractors":"各组归属感相近，无法据此排名或断言因果。家庭语言相同的判断也与题干相反。"},{"id":"g-17","set":"g","chapter":"7","number":17,"topic":"sites","level":"C4","stem":"A travel blog calls both Batu Caves and Chin Swee Caves Temple “identical cave shrines”. Which evidence most directly tests that claim?","options":["Both appear in tourism brochures.","Both can be visited in one holiday.","Both have English names containing the word Caves.","One site has shrines inside limestone chambers, while the other features a pagoda on a highland slope."],"answer":"D","explain":"比较实际建筑与地貌的关系，才能判断两处礼拜空间是否相同。洞内神龛与山坡上的九层塔提供了直接证据。","distractors":"宣传册、行程安排和名称都属于间接信息，无法说明建筑如何利用地形。"},{"id":"g-18","set":"g","chapter":"3","number":18,"topic":"sharedlanguage","level":"C4","stem":"A town adds translations to Malay notices. More residents report understanding them, but attendance stays stable. Which outcome has direct support?","options":["The translations increased meeting attendance.","Residents reported better access to the information.","All residents switched their home language to Malay.","Translated notices changed the town’s ethnic composition."],"answer":"B","explain":"问卷直接测量的是居民自报的理解程度。出席人数稳定，信息理解和参与行为要分别评估。","distractors":"A 与出席数据冲突。家庭语言和族群构成均未调查。"},{"id":"g-19","set":"g","chapter":"2","number":19,"topic":"festival","level":"C4","stem":"Four families describe reunion dinners. Two mention Buddhist practices, one mentions Taoist customs and one reports no religious rite. What pattern emerges?","options":["Reunion dinners identify one religious affiliation.","Taoist rituals account for most responses.","A shared social custom can take different religious forms.","The fourth family did not celebrate the festival."],"answer":"C","explain":"四家都有团圆饭，宗教做法分为佛教、道教和无特定仪式。共同家庭习俗可承载不同的信仰经验。","distractors":"宗教背景有差异，道教只有一家。第四家也参加团聚。"},{"id":"g-20","set":"g","chapter":"7","number":20,"topic":"sites","level":"C4","stem":"Two sites record larger crowds on different festival dates. What additional evidence would best explain the meaning of each visit?","options":["Accounts from pilgrims and hosts about the activities and beliefs at each site","A combined total of visitors for both locations","The number of hotels in each district","The length of the road to each entrance"],"answer":"A","explain":"朝圣者与主办方对信仰、仪式和参加动机的讲述，能解释节庆活动对参与者的意义。","distractors":"总人次衡量规模，酒店和道路描述接待条件，均缺少参与者对活动的解释。"},{"id":"h-01","set":"h","chapter":"1","number":1,"topic":"history","level":"C1","stem":"Which sequence puts three events in Melaka’s colonial history in chronological order?","options":["Dutch takeover → Portuguese conquest → Anglo-Dutch Treaty","Portuguese conquest → Anglo-Dutch Treaty → Dutch takeover","Portuguese conquest → Dutch takeover → Anglo-Dutch Treaty","Anglo-Dutch Treaty → Dutch takeover → Portuguese conquest"],"answer":"C","explain":"先记三个年份。1511 年葡萄牙攻占马六甲，1641 年荷兰接管，1824 年英荷签订条约。","distractors":"A 颠倒前两次政权变化，B 把条约提前，D 完全倒置时间线。"},{"id":"h-02","set":"h","chapter":"1","number":2,"topic":"geography","level":"C1","stem":"Which description best matches Malaysia’s equatorial climate?","options":["Warm and humid throughout the year, with monsoon influences","Cool summers and long snowy winters","Dry conditions throughout the year with little seasonal rainfall","Large seasonal temperature swings with winter frosts"],"answer":"A","explain":"赤道地区全年温暖湿润，季风影响不同地区的降雨时间与雨量。识别 equatorial 和 monsoon。","distractors":"雪冬与霜冻更符合寒冷地区，全年干燥对应干旱地区。"},{"id":"h-03","set":"h","chapter":"9","number":3,"topic":"future","level":"C1","stem":"Which period is covered by the Thirteenth Malaysia Plan (13MP)?","options":["2011–2015","2016–2020","2021–2025","2026–2030"],"answer":"D","explain":"第十三个马来西亚计划的五年期为 2026 至 2030 年。记住起始年 2026 和终点 2030。","distractors":"前三个选项依次早了三个、两个和一个五年周期。"},{"id":"h-04","set":"h","chapter":"7","number":4,"topic":"tourism","level":"C1","stem":"Which destination in Kedah is closely associated with the Sky Bridge?","options":["Sipadan","Langkawi","Genting Highlands","Cameron Highlands"],"answer":"B","explain":"吉打的兰卡威以海岛景观和空中之桥闻名。Kedah 和 Sky Bridge 是配对线索。","distractors":"Sipadan 对应沙巴潜水，云顶和金马仑属于高地旅游。"},{"id":"h-05","set":"h","chapter":"8","number":5,"topic":"diplomacy","level":"C1","stem":"Which sporting event did Kuala Lumpur host in 1998?","options":["The Commonwealth Games","The Olympic Games","The Asian Games","The FIFA World Cup"],"answer":"A","explain":"1998 年吉隆坡举办 Commonwealth Games，联系马来西亚通过英联邦参与体育交流。","distractors":"奥运会、亚运会和足球世界杯各有独立的主办体系。此处考英联邦体育赛事。"},{"id":"h-06","set":"h","chapter":"1","number":6,"topic":"geography","level":"C2","stem":"Why are rubber and oil palm often grouped as cash crops?","options":["Both are mineral deposits extracted by mining.","Both are processed entirely before harvesting.","Both are cultivated mainly to generate income through sale.","Both grow only in cold mountain regions."],"answer":"C","explain":"经济作物 cash crops 以出售获得收入为主要目的。橡胶树提供乳胶，油棕果可用于榨油。","distractors":"两者属于农业种植，采收后仍有加工环节，适合热带环境。"},{"id":"h-07","set":"h","chapter":"2","number":7,"topic":"heritage","level":"C2","stem":"What makes Baba Nyonya traditions useful for studying cultural interaction?","options":["Their practices document only the history of European rule.","They show how Chinese and local Malay influences can combine in daily life.","Their customs developed entirely through a single modern tourism programme.","They represent one uniform lifestyle across every Malaysian household."],"answer":"B","explain":"峇峇娘惹的饮食、服饰等日常实践体现中华与本地马来文化长期接触形成的交融。","distractors":"这里只用欧洲殖民或现代旅游解释会遗漏社群互动，一个社群也无法代表全国家庭。"},{"id":"h-08","set":"h","chapter":"4","number":8,"topic":"heritage","level":"C2","stem":"Why can repairing a theatre and training performers protect complementary aspects of heritage?","options":["The two activities both assess tourist demand.","The two activities provide the same physical repair.","Both measures certify a site for international listing.","One protects a physical space and the other passes on skills."],"answer":"D","explain":"剧场属于可触摸的物质空间，表演知识依靠练习传授。两项行动分别支持物质与非物质遗产。","distractors":"游客需求要靠调查，演员培训涉及能力培养，国际列名另有评估程序。"},{"id":"h-09","set":"h","chapter":"5","number":9,"topic":"government","level":"C2","stem":"Why do parliamentary debates on how public money was spent illustrate accountability?","options":["They require ministers to explain decisions to elected representatives.","They allow the courts to prepare government budgets.","They transfer executive departments to state rulers.","They allow appointed judges to vote in Parliament."],"answer":"A","explain":"议员询问支出用途，部长解释决策，让行政部门接受立法机关监督。这体现问责 accountability。","distractors":"编制预算属行政职能，议会质询也没有改变部门归属或法官的职权。"},{"id":"h-10","set":"h","chapter":"6","number":10,"topic":"economy","level":"C2","stem":"Why can a rise in manufacturing output increase demand for specialised training?","options":["It makes all production processes identical.","It removes the need for maintenance.","It guarantees equal wages in every region.","New production systems can require workers to operate and maintain advanced equipment."],"answer":"D","explain":"生产技术升级会改变岗位技能要求，设备操作、维护与故障判断都需要对应训练。","distractors":"不同产业流程有差异，自动化设备仍需维护，产量也无法决定各地工资差距。"},{"id":"h-11","set":"h","chapter":"9","number":11,"topic":"future","level":"C3","stem":"A local council funds teacher training and a programme for children who have dropped out of school. Which SDG fits most directly?","options":["SDG 13","SDG 4","SDG 11","SDG 9"],"answer":"B","explain":"提升教师能力和扩大就学机会都针对教育质量与可及性，联系 SDG 4 Quality Education。","distractors":"13 对应气候行动，11 对应可持续城市与社区，9 对应产业、创新和基础设施。"},{"id":"h-12","set":"h","chapter":"9","number":12,"topic":"future","level":"C3","stem":"A region builds resilient industrial infrastructure and shared research laboratories for manufacturers. Which target best matches both investments?","options":["SDG 11 — Sustainable Cities and Communities","SDG 4 — Quality Education","SDG 9 — Industry, Innovation and Infrastructure","SDG 13 — Climate Action"],"answer":"C","explain":"题目同时出现工业设施和研发实验室，直接对应产业、创新与基础设施三项关键词。","distractors":"城市生活、学校教育、气候行动都可能受益，直接投入对象是工业基础与创新能力。"},{"id":"h-13","set":"h","chapter":"8","number":13,"topic":"diplomacy","level":"C3","stem":"An exhibition needs a Malaysian example of emergency assistance following the 2023 earthquake in Türkiye. Which exhibit should it select?","options":["A report on the SMART team’s search-and-rescue deployment","A programme for the 2003 Islamic Summit","A record of ASEAN chairmanship meetings","A history of Kuala Lumpur’s Commonwealth Games"],"answer":"A","explain":"2023 年土耳其地震后，马来西亚 SMART 队参与搜救。灾后现场行动属于人道援助。","distractors":"峰会与主席国活动属于外交合作，英联邦运动会属于体育交流。"},{"id":"h-14","set":"h","chapter":"3","number":14,"topic":"languageuse","level":"C3","stem":"A speaker uses English in a technical briefing, then changes to Malay when explaining the same process to local visitors. Which observation best illustrates code-switching?","options":["The speaker changed the writing system.","The speaker translated one historical document.","The speaker classified two dialects of Malay.","The speaker switched languages as the audience changed."],"answer":"D","explain":"同一讲者根据听众改变语言，符合 code-switching。技术主题保持不变，变化的是交流对象。","distractors":"文字体系、文献翻译和方言分类都需要题目未提供的其他操作。"},{"id":"h-15","set":"h","chapter":"4","number":15,"topic":"arts","level":"C3","stem":"A workshop demonstrates how wax protects selected areas of cloth before dyeing. Which second demonstration would best contrast this with songket production?","options":["Reapplying wax before another dye bath","Weaving decorative threads into the fabric on a loom","Carving a wooden panel for a doorway","Projecting a silhouette onto a screen"],"answer":"B","explain":"前一项是 batik 蜡染。songket 的识别动作是用织机把装饰线织入布面，常见金银色线。","distractors":"再次上蜡仍在示范蜡染，木雕与皮影则属于其他工艺和表演。"},{"id":"h-16","set":"h","chapter":"1","number":16,"topic":"history","level":"C4","stem":"An exhibition labels both 31 August 1957 and 16 September 1963 as the independence of the Federation of Malaya. Which revision preserves the distinction?","options":["Make both dates refer to the formation of Malaysia.","Move the formation of Malaysia to 1957 and independence to 1963.","Keep independence in 1957 and identify 1963 as the formation of Malaysia.","Describe both events as Singapore’s separation."],"answer":"C","explain":"1957 年 8 月 31 日是马来亚联合邦独立，1963 年 9 月 16 日是马来西亚成立。比较事件主体和时间。","distractors":"A 合并事件，B 颠倒顺序，D 所说的新加坡分离发生在 1965 年。"},{"id":"h-17","set":"h","chapter":"6","number":17,"topic":"economy","level":"C4","stem":"A factory processes local latex into gloves. Its export earnings rise while smallholders report unchanged income. Which conclusion is best supported?","options":["Export growth automatically raised farm income.","The factory is engaged only in harvesting latex.","The reports show that the country stopped selling rubber products.","Processing adds value, while the income gain may be uneven across the supply chain."],"answer":"D","explain":"乳胶加工成手套属于制造业增值。出口收入上升和小农收入持平说明收益分布值得分别考察。","distractors":"A 与小农数据冲突，B 忽略加工，C 与出口上升冲突。"},{"id":"h-18","set":"h","chapter":"5","number":18,"topic":"government","level":"C4","stem":"A legislature approves a law, a ministry administers it and a court interprets a disputed provision. Which principle best explains this sequence?","options":["Separation of powers across branches","A division of territory into administrative districts","Transfer of all functions to a single chamber","Replacement of legislation by judicial appointments"],"answer":"A","explain":"制定、执行、解释分别对应立法、行政、司法。题干按照三项职能给出了分权实例。","distractors":"地区划分涉及空间治理。单一机构包办与题中的多机关分工矛盾，任命程序也未出现。"},{"id":"h-19","set":"h","chapter":"7","number":19,"topic":"tourism","level":"C4","stem":"Island visitor numbers rise, while reef health and residents’ satisfaction decline. Which evaluation gives the clearest view of tourism sustainability?","options":["Track only total arrivals this year.","Compare revenue, coral condition and residents’ feedback over time.","Rank the island by its most popular photograph.","Count newly printed tourist maps."],"answer":"B","explain":"可持续旅游要同时观察收入、生态和居民体验。追踪三个指标能看出客流增长伴随的长期代价。","distractors":"到访量只反映规模，照片热度和地图数量偏向宣传，缺少环境与社区数据。"},{"id":"h-20","set":"h","chapter":"9","number":20,"topic":"future","level":"C4","stem":"A city expands bus services to underserved neighbourhoods and cuts transport emissions. Which indicator pair best separates its SDG 11 and SDG 13 outcomes?","options":["Total fares and advertising revenue","Number of drivers and ticket offices","Residents within walking distance of a stop and tonnes of emissions avoided","Road length and number of approved building plans"],"answer":"C","explain":"步行可达公交站的居民数反映城市交通可及性，对应 SDG 11。减排量衡量气候行动，对应 SDG 13。","distractors":"收入、人员、道路和许可属于经营或投入数据，无法分别回答居民能否乘车和排放减少多少。"},{"id":"drill-01","set":"drill","chapter":"1","number":1,"topic":"history","level":"C1","stem":"Which event occurred on 31 August 1957?","options":["Formation of Malaysia","Independence of the Federation of Malaya","Singapore’s separation","Signing of the Malaysia Agreement"],"answer":"B","explain":"1957 年马来亚联合邦独立 p.10-11","distractors":"题目问 1957 年的独立。A 对应 1963 年成立，C 是 1965 年分离，D 是 1963 年 7 月签署协定。"},{"id":"drill-02","set":"drill","chapter":"1","number":2,"topic":"history","level":"C1","stem":"Which event occurred on 16 September 1963?","options":["Formation of Malaysia","Japanese surrender","The 1955 federal election","Portuguese capture of Melaka"],"answer":"A","explain":"1963 年 Malaysia 成立 p.11、13","distractors":"正式成立日与签约日不同。日本投降在 1945 年，联邦选举在 1955 年，葡萄牙占领马六甲在 1511 年。"},{"id":"drill-03","set":"drill","chapter":"2","number":3,"topic":"cohesion","level":"C2","stem":"Which sequence best explains Malaysia’s ethnic diversity?","options":["Maritime trade → migration → settlement → diverse communities","Settlement → disappearance of cultures → one ethnic group","Independence → end of migration → identical traditions","Religious uniformity → colonial rule → maritime trade"],"answer":"A","explain":"海上贸易、迁移、长期定居共同塑造多样性；不是只有殖民时期一个因素。p.4-5","distractors":"按贸易带来往来、移民长期定居、社区逐渐多样的次序看。B、C 都把差异抹掉，D 把宗教一致当作贸易前提。"},{"id":"drill-04","set":"drill","chapter":"2","number":4,"topic":"cohesion","level":"C2","stem":"In Furnivall’s concept, a plural society consists of communities that:","options":["share one religion and one language only","live in the same political unit while largely maintaining distinct cultural lives","must abandon their customs","live in different countries without contact"],"answer":"B","explain":"同一政治单位内，不同社区很大程度上保有各自文化生活。Furnivall，1948。p.4","distractors":"题眼是共同政治单位与各自的文化生活。A 要求语言宗教一致，C 要求放弃习俗，D 缺少共同生活的政治空间。"},{"id":"drill-05","set":"drill","chapter":"2","number":5,"topic":"indigenous","level":"C1","stem":"Which group is included in the broad meaning of Bumiputera used in the slides?","options":["Every foreign resident","Malaysian Chinese only","Orang Asli of Peninsular Malaysia","Every speaker of Malay"],"answer":"C","explain":"Bumiputera 广义包括 Malay、半岛 Orang Asli、Sabah 与 Sarawak 原住民族。p.7","distractors":"半岛原住民族符合广义土著类别。外籍身份、华人身份或会说马来语都无法单独确立这一分类。"},{"id":"drill-06","set":"drill","chapter":"2","number":6,"topic":"indigenous","level":"C1","stem":"The ethnic percentages in the Q1 2026 slide refer to:","options":["tourists","all residents including non-citizens","only Sabah residents","Malaysian citizens"],"answer":"D","explain":"课件明确是 Malaysian citizens。不要把公民占比当作全体人口占比。p.6","distractors":"先看统计分母 citizens。游客和全体居民改变了统计范围，沙巴居民把全国资料缩成一个州。"},{"id":"drill-07","set":"drill","chapter":"2","number":7,"topic":"indigenous","level":"C2","stem":"Which statement about Article 160(2) matches the slides?","options":["Speaking Malay alone is the complete definition of a Malay.","Islam, Malay language and Malay custom are highlighted, but the full definition includes further conditions.","It defines all Malaysians as Malays.","It refers only to clothing."],"answer":"B","explain":"“教、语、俗”是重点概括，另有出生、血统与住所等条件。p.8","distractors":"语言是其中一个条件。A 漏掉其他条件，C 混淆国籍与族群，D 用服饰代替身份条件。"},{"id":"drill-08","set":"drill","chapter":"2","number":8,"topic":"indigenous","level":"C1","stem":"Which is the largest of the three Orang Asli groups in the slides?","options":["Senoi","Bajau","Melanau","Murut"],"answer":"A","explain":"Senoi 为课件列出的三类 Orang Asli 中最大一组，主要在半岛中部。p.11","distractors":"先用半岛范围筛选。Bajau 与 Murut 常见于沙巴，Melanau 是砂拉越的社区例子。"},{"id":"drill-09","set":"drill","chapter":"2","number":9,"topic":"indigenous","level":"C2","stem":"Orang Ulu is best described as:","options":["a single religion shared by all Indigenous people","another name for every Orang Asli group","a collective term for several Indigenous communities in Sarawak","a traditional Indian dish"],"answer":"C","explain":"Orang Ulu 是多个砂拉越原住民社区的集合称谓。p.13","distractors":"共同称谓可以容纳不同传统。A 把族群当成信仰，B 将范围扩大至全国，D 将称谓当作菜名。"},{"id":"drill-10","set":"drill","chapter":"2","number":10,"topic":"festival","level":"C2","stem":"Which statement about Chinese New Year is most accurate?","options":["It is exclusively Buddhist.","All Chinese families follow identical rituals.","It has no cultural meaning.","It is a major cultural celebration with family reunions and traditions, and religious practices for some families."],"answer":"D","explain":"春节包含团圆和文化习俗；部分家庭包含宗教实践，不能只归于佛教。p.17","distractors":"团圆是广泛的文化实践。A 将节庆归给单一宗教，B 把习俗推到每家，C 忽略文化意义。"},{"id":"drill-11","set":"drill","chapter":"2","number":11,"topic":"indigenous","level":"C1","stem":"Which is the largest Malaysian Indian community listed in the slides?","options":["Gujaratis","Tamils","Punjabis","Telugus"],"answer":"B","explain":"Tamils 是课件列出的最大印度裔社区。p.18","distractors":"比较的是课件所列印度裔社区的规模。其余三项都是社区名称，题干限定了最大这一条件。"},{"id":"drill-12","set":"drill","chapter":"2","number":12,"topic":"festival","level":"C2","stem":"Which statement about halal is correct?","options":["Avoiding pork is the only requirement.","Every vegetarian dish is automatically halal regardless of its ingredients.","Ingredients, slaughter, preparation, handling and storage may all matter.","Alcoholic drinks are always halal."],"answer":"C","explain":"Halal 要求也涉及原料、屠宰、准备、处理及储存。p.23","distractors":"原料和处理环节都要考察。A 只看猪肉，B 只看素食标签，D 与清真饮食要求冲突。"},{"id":"drill-13","set":"drill","chapter":"2","number":13,"topic":"cohesion","level":"C3","stem":"If someone avoids physical contact when greeting, the best response is to:","options":["smile and use a respectful verbal greeting","insist on a handshake","assume the person is unfriendly","joke about the person’s religion"],"answer":"A","explain":"尊重对方避免身体接触的选择，可微笑并口头问候。p.26","distractors":"对方已经表达接触偏好，口头问候可完成礼仪。强行握手、揣测态度及宗教玩笑都会忽略对方意愿。"},{"id":"drill-14","set":"drill","chapter":"2","number":14,"topic":"cohesion","level":"C3","stem":"Which activity most directly addresses social separation?","options":["Encouraging ethnic stereotypes","Avoiding discussion of any cultural differences","Keeping communities apart during campus events","Organising inter-ethnic volunteering and sports activities"],"answer":"D","explain":"跨族群共同活动可增加交流，针对 social separation，建立信任。p.27-29","distractors":"志愿服务与运动提供共同任务。偏见、回避交流和分开活动都会减少合作机会。"},{"id":"drill-15","set":"drill","chapter":"3","number":15,"topic":"sharedlanguage","level":"C2","stem":"Which combination best explains Malaysia’s multilingual landscape?","options":["Only modern social media","Indigenous heritage, maritime trade, migration and colonial-era education","A single community replacing all other communities","The disappearance of all regional varieties"],"answer":"B","explain":"原住民传承、海上贸易、迁移接触与殖民时期教育共同塑造多语社会。p.4-5","distractors":"多语格局具有长期历史来源。A 只看现代媒体，C、D 假设语言差异已消失，都漏掉长期并存的证据。"},{"id":"drill-16","set":"drill","chapter":"3","number":16,"topic":"sharedlanguage","level":"C1","stem":"Which constitutional article identifies Bahasa Melayu as Malaysia’s national language in the slides?","options":["Article 3","Article 11","Article 152","Article 160(2)"],"answer":"C","explain":"Article 152，对应国语 Bahasa Melayu。不要与上一章宗教或 Malay 身份条文混淆。p.6","distractors":"第 3 条涉及联邦宗教，第 11 条涉及宗教自由，第 160(2) 条涉及定义。国语地位对应第 152 条。"},{"id":"drill-17","set":"drill","chapter":"3","number":17,"topic":"languageuse","level":"C1","stem":"Which statement correctly compares Jawi and Rumi?","options":["Jawi is Arabic-derived; Rumi uses the Latin alphabet.","They are two unrelated spoken languages.","Rumi is Arabic-derived; Jawi uses the Latin alphabet.","Jawi has disappeared completely."],"answer":"A","explain":"Jawi 由阿拉伯文字衍生；Rumi 使用拉丁字母；两者是文字系统。p.6","distractors":"认准 Arabic-derived 与 Latin。B 把文字当成口语，C 颠倒对应关系，D 夸大了使用变化。"},{"id":"drill-18","set":"drill","chapter":"3","number":18,"topic":"sharedlanguage","level":"C2","stem":"Malay served as a lingua franca during the Melaka Sultanate because it:","options":["was the mother tongue of every trader","could only be used for religious texts","prevented communication among different groups","enabled communication among people with different native languages"],"answer":"D","explain":"Lingua franca 的重点是不同母语者之间的共同沟通功能。p.7","distractors":"商人母语可以不同。A 预设同一母语，B 把用途限制在宗教文本，C 与跨语言沟通功能相反。"},{"id":"drill-19","set":"drill","chapter":"3","number":19,"topic":"languageuse","level":"C2","stem":"A dialect is best described in the slides as:","options":["a writing system only","a variety differing in pronunciation, vocabulary or grammar, often linked to a region or social group","a language without vocabulary","any language used only outside Malaysia"],"answer":"B","explain":"Dialect 是某语言的变体，可在发音、词汇或语法上不同，并与地区／群体有关。p.9","distractors":"发音、词汇及语法都可能构成变体差异。文字系统、缺少词汇和境外使用都偏离方言定义。"},{"id":"drill-20","set":"drill","chapter":"3","number":20,"topic":"languageuse","level":"C3","stem":"Which setting most clearly calls for Standard Malay?","options":["A private family conversation in a regional variety","An informal local conversation among close friends","A formal government communication intended for people across regions","A discussion where nobody needs to understand the message"],"answer":"C","explain":"标准马来语用于正规教育、官方沟通与政府行政，便于跨地区交流。p.10","distractors":"全国正式行政信息重视跨地区可理解性。私下交谈更容易用地方变体，D 与沟通目标矛盾。"},{"id":"drill-21","set":"drill","chapter":"3","number":21,"topic":"languageuse","level":"C1","stem":"Which pairing is presented as a general association in the slides?","options":["Cantonese - Kuala Lumpur and Ipoh","Punjabi - a Malay writing system","Hokkien - only Sarawak and nowhere else","Mandarin - no role in education"],"answer":"A","explain":"课件提到 Cantonese 与 Kuala Lumpur、Ipoh 及 Klang Valley 部分地区有关；不是排他边界。p.11","distractors":"粤语与吉隆坡、怡保有地区关联。Punjabi 是语言，福建话还有其他分布，华语也用于教育。"},{"id":"drill-22","set":"drill","chapter":"3","number":22,"topic":"languageuse","level":"C1","stem":"Which Indian community language is highlighted for its established role in national-type primary schools, broadcasting and cultural publications?","options":["Rumi","Tamil","Jawi","Kelantan Malay"],"answer":"B","explain":"Tamil 通过国民型小学、广播与文化出版物持续使用。p.12","distractors":"题干问印度裔社区语言。Rumi、Jawi 是文字系统，Kelantan Malay 是马来语地方变体。"},{"id":"drill-23","set":"drill","chapter":"3","number":23,"topic":"languageuse","level":"C1","stem":"Which pair belongs to the Austroasiatic (Aslian) examples in the slides?","options":["Temuan and Jakun","Iban and Bajau","Semai and Temiar","Tamil and Malayalam"],"answer":"C","explain":"Semai、Temiar 属于课件的 Austroasiatic（Aslian）例子；Temuan、Jakun 列于 Austronesian（Malayic）。p.13","distractors":"先区分社群和语系。Temuan 与 Jakun 归入课件的 Malayic 例子，另两组也不属于所问的 Aslian 组合。"},{"id":"drill-24","set":"drill","chapter":"3","number":24,"topic":"languageuse","level":"C2","stem":"Which choice best describes Manglish?","options":["A formal title awarded by the government","A different name for the Rumi script","A language used identically by every Malaysian","An informal variety of Malaysian English shaped by a multilingual environment"],"answer":"D","explain":"Manglish 是受多语环境影响的非正式马来西亚英语变体。p.15","distractors":"口语英语变体受多语环境影响。称号和字母系统属于其他概念，不同人群的口语用法也可有差异。"},{"id":"drill-25","set":"drill","chapter":"3","number":25,"topic":"languageuse","level":"C2","stem":"Why might a speaker code-switch?","options":["To express something more naturally and build social connection","Because code-switching always prevents understanding","Because the same language must be used in every situation","Because formal and informal settings never matter"],"answer":"A","explain":"转换语言可表达亲近、便利表达，也受情境和多语环境影响。p.16","distractors":"语码选择受听众、关系与场合影响。其余说法都排除了说话者根据情境调整的可能。"},{"id":"drill-26","set":"drill","chapter":"3","number":26,"topic":"sharedlanguage","level":"C2","stem":"Which approach best reflects the chapter’s view of national unity?","options":["Remove all community languages.","Combine a shared national language with respect for linguistic diversity and respectful communication.","Require everyone to communicate in exactly the same style.","Interpret every gesture as having one universal meaning."],"answer":"B","explain":"共同国语、尊重语言多样性和尊重他人的沟通可共同促进团结。p.25-26","distractors":"共同语言提高沟通效率，多语尊重保护身份。抹掉家庭语言、统一风格或固定手势含义都忽略个人差异。"},{"id":"drill-27","set":"drill","chapter":"4","number":27,"topic":"heritage","level":"C2","stem":"Which example most clearly refers to an intangible aspect of heritage?","options":["A completed piece of cloth","A historic stone building","Weaving knowledge passed from an artisan to an apprentice","A wooden instrument kept in a display case"],"answer":"C","explain":"技艺的代际传递属于非物质层面；布料、建筑和乐器本体属于实物层面。p.5","distractors":"题干问传承的知识。成品布、历史建筑和木制乐器都能作为实物保存，学徒掌握织法涉及技能延续。"},{"id":"drill-28","set":"drill","chapter":"4","number":28,"topic":"arts","level":"C1","stem":"Which technique is central to batik in the slides?","options":["Wax-resist decoration on fabric","Weaving extra gold- or silver-coloured threads","Manipulating puppets with light and a screen","Striking wooden sticks during a dance"],"answer":"A","explain":"Batik 的核心是 wax-resist；canting 为手绘蜡纹，terap 为印模方式。p.8","distractors":"金银线织入布面属于 songket，光影操偶对应皮影戏，击棒对应舞蹈。Batik 的核心动作是用蜡阻染。"},{"id":"drill-29","set":"drill","chapter":"4","number":29,"topic":"arts","level":"C1","stem":"Which statement best identifies songket?","options":["A bamboo dance from Sabah","An informal variety of English","A shadow-puppet theatre","A handwoven textile with decorative gold- or silver-coloured threads"],"answer":"D","explain":"Songket 是手工织物，使用附加金色／银色线形成复杂纹样。p.9","distractors":"装饰线和手织是双重线索。竹竿舞、口语英语、皮影戏分别对应表演、语言和戏剧。"},{"id":"drill-30","set":"drill","chapter":"4","number":30,"topic":"arts","level":"C1","stem":"Malay Gamelan is best described as:","options":["one plucked string instrument from Sarawak","an ensemble featuring tuned percussion instruments","a decorative floor art","a team manipulating a long dragon figure"],"answer":"B","explain":"Gamelan 是调音打击乐合奏；Sape 才是本章 Sarawak 拨弦乐器。p.13、25","distractors":"调音打击乐合奏与单件拨弦乐器的结构不同。地面装饰和舞龙则属于视觉艺术与表演。"},{"id":"drill-31","set":"drill","chapter":"4","number":31,"topic":"arts","level":"C1","stem":"What does the dalang do in Wayang Kulit?","options":["Controls puppets, narrates the story and performs character voices","Weaves decorative threads into songket","Issues the National Culture Policy","Opens and closes bamboo poles only"],"answer":"A","explain":"Dalang 操偶、讲故事并为不同角色配音。p.14-15","distractors":"Dalang 是表演者。织造属于工艺，颁布文化政策属于治理，开合竹竿属于另一种表演。"},{"id":"drill-32","set":"drill","chapter":"4","number":32,"topic":"arts","level":"C1","stem":"Which set of characteristics matches Mak Yong?","options":["Rice-flour floor patterns and guest welcoming","A long dragon figure manipulated using poles","Acting, singing, dancing and storytelling, especially associated with Kelantan","Scientific reforestation on former mining land"],"answer":"C","explain":"Mak Yong 融合歌、舞、表演及叙事，特别与 Kelantan 相关。p.16","distractors":"看融合表演与地区两项线索。米粉地画、舞龙和森林复育都没有对应的戏剧组合。"},{"id":"drill-33","set":"drill","chapter":"4","number":33,"topic":"arts","level":"C1","stem":"Which dance is linked to Tamil Nadu and expressive hand gestures called mudras?","options":["Sumazau","Ngajat","Zapin","Bharatanatyam"],"answer":"D","explain":"Bharatanatyam 来源于 Tamil Nadu，以 mudras 等表达故事与情感。p.20","distractors":"Sumazau、Ngajat 分别联系沙巴、砂拉越，Zapin 体现跨文化交流。mudras 指印度古典舞手势。"},{"id":"drill-34","set":"drill","chapter":"4","number":34,"topic":"heritage","level":"C2","stem":"Which site is classified as cultural World Heritage despite being a forest park?","options":["Kinabalu Park","FRIM Forest Park Selangor","Gunung Mulu National Park","Every forest park is automatically natural heritage"],"answer":"B","explain":"FRIM 列为文化世界遗产，价值重心是科学造林与环境复育的人类成就。p.28","distractors":"Kinabalu 和 Gunung Mulu 是自然类。判断森林公园要看列名价值，FRIM 的复育工作体现人的知识与实践。"},{"id":"drill-35","set":"drill","chapter":"4","number":35,"topic":"heritage","level":"C2","stem":"Outstanding Universal Value (OUV) refers to:","options":["the highest number of tourist shops","a requirement that a site be a building","cultural or natural significance important to humanity as a whole","a title for every traditional performer"],"answer":"C","explain":"OUV 是对全人类具有意义的突出文化或自然价值。p.26","distractors":"OUV 关注全人类共享的价值。商店数量、建筑形态和给个人授衔都无法说明这一标准。"},{"id":"drill-36","set":"drill","chapter":"4","number":36,"topic":"heritage","level":"C1","stem":"How are the six World Heritage properties in this chapter grouped?","options":["Four cultural and two natural","Two cultural and four natural","Six intangible practices","Three cultural and three natural"],"answer":"A","explain":"本章六项地点分为四项文化与两项自然。p.27-29、32","distractors":"马六甲与乔治市合为一项，另有 Lenggong、Niah 和 FRIM。两处自然地均在东马。"},{"id":"drill-37","set":"drill","chapter":"4","number":37,"topic":"heritage","level":"C1","stem":"Which item is the legal framework identified as Act 645?","options":["DAKEN 2021","Jabatan Warisan Negara","The Kaamatan Festival","National Heritage Act 2005"],"answer":"D","explain":"National Heritage Act 2005 = Act 645。机构与政策是不同类别。p.30","distractors":"DAKEN 是文化政策，Jabatan Warisan Negara 是机构，Kaamatan 是丰收节。题目考查法律名称。"},{"id":"drill-38","set":"drill","chapter":"4","number":38,"topic":"heritage","level":"C3","stem":"Which situation most directly threatens intergenerational transmission?","options":["Young people learning a craft from an artisan","Declining youth participation leading to loss of traditional skills","A community organising sustained training","A school inviting performers to teach students"],"answer":"B","explain":"年轻人缺少兴趣和参与，可能导致技艺、知识及实践断代。p.31","distractors":"观察年轻人有无持续练习的机会。学习、长期培训和入校教学都有助于维持传承。"},{"id":"drill-39","set":"drill","chapter":"5","number":39,"topic":"government","level":"C1","stem":"Which provision establishes the supremacy of the Federal Constitution?","options":["Article 5","Article 8","Article 4(1)","Article 11"],"answer":"C","explain":"Article 4(1) 规定宪法的最高法律位阶。课件 p.5–6。","distractors":"第 5 条涉及人身自由，第 8 条涉及平等，第 11 条涉及宗教自由。最高法律地位由第 4(1) 条规定。"},{"id":"drill-40","set":"drill","chapter":"5","number":40,"topic":"government","level":"C1","stem":"Who elects the Yang di-Pertuan Agong?","options":["The nine Malay Rulers at the Conference of Rulers","The four State Governors","All voters at a general election","The Senate"],"answer":"A","explain":"由九位马来统治者在统治者会议的选举程序中选出。p.8–12。","distractors":"要区分统治者会议、全民投票与议会。州元首、一般选民和上议院都不是这项选举的投票主体。"},{"id":"drill-41","set":"drill","chapter":"5","number":41,"topic":"government","level":"C2","stem":"Which action is an example of the King’s constitutional discretion?","options":["Appointing other ministers on the Prime Minister’s advice","Approving a state land plan","Questioning ministers in Parliament","Withholding consent to a request to dissolve Parliament"],"answer":"D","explain":"是否同意国会解散请求属于课件列举的裁量权限。p.11。","distractors":"根据首相建议任命其他部长属于依建议行事。土地规划和国会质询分属其他机构职能。"},{"id":"drill-42","set":"drill","chapter":"5","number":42,"topic":"government","level":"C2","stem":"What is central to the selection of a Prime Minister?","options":["Support from every State Governor","Likely majority confidence in the Dewan Rakyat","A majority of appointed senators","A ruling from the Federal Court"],"answer":"B","explain":"首相须是可能获得下议院多数信任的议员。p.10、14、17。","distractors":"判断首相人选的关键在民选下议院的信任。州元首、上议院和法院都无法替代这一条件。"},{"id":"drill-43","set":"drill","chapter":"5","number":43,"topic":"government","level":"C2","stem":"Which description of the Senate matches the slides?","options":["It consists of members elected in general elections only.","It is the highest court.","It reviews bills and provides state and broader representation.","It decides the date of a general election."],"answer":"C","explain":"上议院审议法案，并反映各州和不同背景群体的意见。p.18。","distractors":"民选下议院、法院和选举管理机关各有职能。上议院侧重审议法案及代表不同群体。"},{"id":"drill-44","set":"drill","chapter":"5","number":44,"topic":"government","level":"C1","stem":"Which branch interprets laws and resolves legal disputes?","options":["Legislature","Executive","Cabinet","Judiciary"],"answer":"D","explain":"司法机关解释、适用法律并裁决争议。p.15、20。","distractors":"立法机关制定法律，行政机关和内阁执行政策。解释并适用法律、裁决争议属于司法职能。"},{"id":"drill-45","set":"drill","chapter":"5","number":45,"topic":"government","level":"C1","stem":"Which subject is a clear example of the State List?","options":["Land administration","Currency","Defence","Foreign affairs"],"answer":"A","explain":"土地是典型的州清单事项。p.22。","distractors":"货币、国防和外交属于联邦事项。题目问州权限，土地管理是课件的典型例子。"},{"id":"drill-46","set":"drill","chapter":"5","number":46,"topic":"government","level":"C1","stem":"Which is an example of the Concurrent List discussed in class?","options":["Foreign treaties","Public health and sanitation","Currency issuance","Defence procurement"],"answer":"B","explain":"公共卫生与环境卫生属于课件列出的共同清单例子。p.22、25。","distractors":"对外条约、货币和国防属于联邦事务。公共卫生与环境卫生需要两个层级共同参与。"},{"id":"drill-47","set":"drill","chapter":"5","number":47,"topic":"government","level":"C2","stem":"What does Article 75 provide when a state law conflicts with a valid federal law?","options":["Both laws expire automatically.","The newer law always prevails.","The state law always prevails.","Federal law prevails to the extent of the inconsistency."],"answer":"D","explain":"有效联邦法优先，州法于抵触范围内无效。p.22。","distractors":"判断顺序先看立法效力和抵触范围。两个法律都到期、后法必胜和州法总优先均与第 75 条不符。"},{"id":"drill-48","set":"drill","chapter":"5","number":48,"topic":"government","level":"C1","stem":"Which arrangement is among the special provisions discussed for Sabah and Sarawak?","options":["Appointment of the national Cabinet","Control over national currency","Special immigration arrangements affecting entry and residence","Selection of all federal judges"],"answer":"C","explain":"两州的特别安排包含入境与居留权限。p.23。","distractors":"特别安排涉及人员的入境与居留。国家内阁、货币及联邦司法任命属于不同事项。"},{"id":"drill-49","set":"drill","chapter":"6","number":49,"topic":"economy","level":"C1","stem":"What was a key feature of the 1970s–1980s transformation?","options":["Industrial estates and export-oriented manufacturing","An exclusive focus on natural rubber","The widespread use of QR payments","The end of manufacturing investment"],"answer":"A","explain":"工业园区、出口制造和外资支持了工业化。p.5。","distractors":"辨认年代。橡胶单一依赖遗漏制造业扩张，二维码支付属于较晚阶段，制造业投资随工业化增加。"},{"id":"drill-50","set":"drill","chapter":"6","number":50,"topic":"economy","level":"C2","stem":"Which factor best distinguishes traditional and modern economic activities in the dual economy?","options":["The legal status of their workers","The languages used at work","Technology, productivity and the nature of opportunities","The distance from the capital alone"],"answer":"C","explain":"课件用技术、生产率与经济机会解释差异。p.7。","distractors":"传统与现代活动可在同一地区共存。工人的法律身份、语言和距首都远近都不能充分说明生产方式差异。"},{"id":"drill-51","set":"drill","chapter":"6","number":51,"topic":"digital","level":"C3","stem":"Which initiative most directly addresses limited internet coverage?","options":["STR cash assistance","JENDELA","Plantation certification","The Conference of Rulers"],"answer":"B","explain":"JENDELA 的目标是改善网络覆盖与连接。p.10。","distractors":"题目要提高联网能力。现金援助、种植认证和统治者会议分别处理收入、生产标准和制度事务。"},{"id":"drill-52","set":"drill","chapter":"6","number":52,"topic":"economy","level":"C3","stem":"Which example is downstream activity in the plantation sector?","options":["Harvesting oil palm fruit","Hiring workers to tap rubber trees","Planting a new grove","Manufacturing gloves from natural rubber"],"answer":"D","explain":"把原料加工成手套，属于下游制造。p.12–14。","distractors":"先标出原料与成品。采收、割胶和种植都发生在生产原料阶段，把橡胶制成手套才增加加工价值。"},{"id":"drill-53","set":"drill","chapter":"6","number":53,"topic":"economy","level":"C3","stem":"Moving crude oil by pipeline to a processing facility belongs to which stage?","options":["Midstream","Downstream","Upstream","Cultivation"],"answer":"A","explain":"油气运输与仓储在中游。p.16。","distractors":"管道连接开采端与加工端。上游负责开采，下游负责加工或销售，种植属于农业。"},{"id":"drill-54","set":"drill","chapter":"6","number":54,"topic":"economy","level":"C2","stem":"Why can global oil price volatility affect the public budget?","options":["It changes state boundaries.","It eliminates the need for investment.","It changes petroleum-related revenues and industry returns.","It transfers all petroleum revenues to tourists."],"answer":"C","explain":"油气价格波动影响相关盈利、投资和政府收入。p.17、19。","distractors":"油价通过税收、特许权收入和股息传导到预算。行政边界、取消投资或转给游客都缺少传导机制。"},{"id":"drill-55","set":"drill","chapter":"6","number":55,"topic":"tourism","level":"C2","stem":"Which mechanism best explains how tourism supports local SMEs?","options":["Tourists directly set the national budget.","Spending on meals, crafts and tours becomes local business revenue.","Only foreign firms may receive tourism income.","Higher visitor numbers reduce all transport demand."],"answer":"B","explain":"行业贡献通过游客消费向小商户传递。p.21。","distractors":"从游客支出追踪到收款人。游客无法直接决定预算，消费也会流向本地商户并产生交通需求。"},{"id":"drill-56","set":"drill","chapter":"6","number":56,"topic":"digital","level":"C1","stem":"Which is an example of a digital financial service?","options":["A plantation harvesting machine","A physical tourist trail","An offshore oil rig","An e-wallet payment"],"answer":"D","explain":"电子钱包和二维码属于数码金融工具。p.24。","distractors":"电子钱包完成数字支付。机械收割、步道与海上设施分别涉及农业、旅游及能源基础设施。"},{"id":"drill-57","set":"drill","chapter":"6","number":57,"topic":"digital","level":"C3","stem":"Which action most directly responds to task changes caused by automation?","options":["Workforce reskilling","Increasing offshore storage","Restricting TVET access","Refining more crude oil"],"answer":"A","explain":"技术改变岗位任务，培训帮助劳动者掌握新技能。p.26。","distractors":"岗位任务变化需要技能更新。扩大油气储运、限制职业教育、增加炼油量都无法填补技能缺口。"},{"id":"drill-58","set":"drill","chapter":"6","number":58,"topic":"economy","level":"C1","stem":"Which option names the three pillars of sustainable development?","options":["Federal, state and local","Export, import and investment","Economic, social and environmental","Urban, rural and coastal"],"answer":"C","explain":"分别看经济持续性、社会福祉与生态保护。p.27。","distractors":"其他组合只列出层级、贸易或部分产业。三支柱要求同时讨论经济表现、生活福祉和生态影响。"},{"id":"drill-59","set":"drill","chapter":"7","number":59,"topic":"tourism","level":"C2","stem":"Which set of factors best explains Malaysia’s appeal as a tourism hub?","options":["Only low travel costs","Diverse attractions, transport links and specialised services","Only shopping and entertainment","International education with no connection to other tourism sectors"],"answer":"B","explain":"自然、文化饮食、基础设施和专项服务共同构成吸引力。p.4。","distractors":"单一价格、购物或教育解释都遗漏了交通和复合体验。枢纽需要吸引力、可达性与接待能力。"},{"id":"drill-60","set":"drill","chapter":"7","number":60,"topic":"tourism","level":"C3","stem":"Which activity is an example of culinary tourism?","options":["Monitoring a ceasefire","Applying for a student visa","Visiting a refinery","Joining a local cooking class and food trail"],"answer":"D","explain":"厨艺体验和美食路线让游客直接参与饮食文化。p.6。","distractors":"判断游客亲自参与的活动。维和、签证和参观炼厂都缺少食物制作或品尝环节。"},{"id":"drill-61","set":"drill","chapter":"7","number":61,"topic":"tourism","level":"C2","stem":"What supports Muslim-friendly tourism in the slides?","options":["Access to halal food and suitable facilities","The absence of cultural festivals","A single national menu for tourists","A requirement to eat at hotels"],"answer":"A","explain":"清真饮食和相应设施帮助满足穆斯林旅行者的需要。p.6。","distractors":"饮食选择和服务设施直接对应旅客需求。减少节庆、统一菜单或限定酒店都无法保证适配。"},{"id":"drill-62","set":"drill","chapter":"7","number":62,"topic":"tourism","level":"C3","stem":"Which activity most directly illustrates edu-tourism?","options":["A visitor travels abroad solely for a medical screening.","A tourist buys souvenirs at an airport.","An exchange student joins an environmental field study with a local community.","A resident commutes to work."],"answer":"C","explain":"交流与田野学习整合学习、旅行和社区体验。p.7。","distractors":"学习是核心目的，出行和田野活动服务于课程。体检、纪念品购物及通勤的主要动机各异。"},{"id":"drill-63","set":"drill","chapter":"7","number":63,"topic":"tourism","level":"C2","stem":"Which factor helps attract international healthcare visitors?","options":["Limited access to specialised procedures","Skilled professionals, modern facilities and competitive costs","Reduced choice of providers","The replacement of diagnosis with sightseeing"],"answer":"B","explain":"课件强调服务质量、设备与成本竞争力。p.8。","distractors":"诊疗能力、设施和费用共同影响选择。限制服务范围或用观光代替诊疗都削弱医疗目的。"},{"id":"drill-64","set":"drill","chapter":"7","number":64,"topic":"sites","level":"C1","stem":"Which religious site is associated with Lord Murugan and Thaipusam?","options":["Thean Hou Temple","Chin Swee Caves Temple","Putra Mosque","Batu Caves"],"answer":"D","explain":"Batu Caves 是印度教朝圣地，课件以 Thaipusam 为代表。p.12。","distractors":"天后宫联系妈祖，清水岩庙有九层塔，布城清真寺有粉色圆顶。题干的神祇与朝圣节庆共同指向黑风洞。"},{"id":"drill-65","set":"drill","chapter":"7","number":65,"topic":"heritage","level":"C1","stem":"Which pair matches the jointly inscribed historic cities?","options":["Melaka and George Town","Kuala Lumpur and Putrajaya","Kundasang and Ipoh","Langkawi and Semporna"],"answer":"A","explain":"UNESCO 共同列名的海峡历史城市是 Melaka 和 George Town。p.13。","distractors":"两座历史城市在马六甲海峡贸易和多元文化历史上有联系。其余城市组合与这一联合项目不符。"},{"id":"drill-66","set":"drill","chapter":"7","number":66,"topic":"tourism","level":"C1","stem":"Which Semporna-area site is famous for diving and uses a permit system for access?","options":["Sekinchan","Cameron Highlands","Sipadan","Sky Mirror"],"answer":"C","explain":"Sipadan 以潜水和海洋物种闻名，课件以许可为管理例子。p.15。","distractors":"沙巴、潜水和许可是组合线索。高地茶园、稻田及潮间带摄影都属于其他目的地体验。"},{"id":"drill-67","set":"drill","chapter":"7","number":67,"topic":"tourism","level":"C2","stem":"What does destination branding mainly do in the “Malaysia Truly Asia” campaign?","options":["Regulates the price of all flights","Promotes a recognisable image built around Malaysia’s diversity","Issues entry permits for dive sites","Measures all tourist spending"],"answer":"B","explain":"旅游宣传把多元文化与体验传达给国际游客。p.9。","distractors":"品牌传播帮助游客建立目的地印象。票价管理、潜水许可和消费统计属于运营或统计工作。"},{"id":"drill-68","set":"drill","chapter":"7","number":68,"topic":"tourism","level":"C3","stem":"Which response directly addresses overcrowding and ecological pressure on an island?","options":["Increasing unrestricted visitor numbers","Replacing all visitor guides with advertising","Measuring only hotel sales","Managing visitor capacity and improving waste collection"],"answer":"D","explain":"容量与垃圾管理对准拥挤和生态风险。p.18–19。","distractors":"限制客流并改善清运直接作用于压力来源。增客、广告或只看销售额都缺少生态治理措施。"},{"id":"drill-69","set":"drill","chapter":"8","number":69,"topic":"diplomacy","level":"C2","stem":"Which principle involves settling international disputes through diplomatic dialogue?","options":["Economic protectionism","Diplomatic isolation","Territorial expansion","Peaceful coexistence"],"answer":"D","explain":"和平共处强调对话、外交与和平解决争议。p.5–6。","distractors":"和平解决争端依靠谈判。保护主义偏向贸易政策，孤立与扩张也无法解释对话机制。"},{"id":"drill-70","set":"drill","chapter":"8","number":70,"topic":"diplomacy","level":"C2","stem":"Which example illustrates independent and pragmatic diplomacy in the slides?","options":["Maintaining constructive relations with China and the United States","Ending all relations with great powers","Delegating domestic decisions to the UN","Limiting all diplomacy to a single organisation"],"answer":"A","explain":"与不同大国保持建设性合作体现务实外交与本国利益导向。p.6。","distractors":"务实外交保留自主判断与多方联系。切断关系、交由外部决定或局限于单一组织都会缩小政策空间。"},{"id":"drill-71","set":"drill","chapter":"8","number":71,"topic":"diplomacy","level":"C1","stem":"What was the theme of Malaysia’s 2025 ASEAN Chairmanship?","options":["Heritage and Sports","Growth and Competition","Inclusivity and Sustainability","Education and Healthcare"],"answer":"C","explain":"马来西亚 2025 年主席国主题。p.8。","distractors":"将 2025 主席国与包容、可持续两个词配对。其他组合包含相关议题，但缺少完整的年度主题。"},{"id":"drill-72","set":"drill","chapter":"8","number":72,"topic":"diplomacy","level":"C1","stem":"Which country joined ASEAN as its 11th member in 2025?","options":["Cambodia","Timor-Leste","Brunei Darussalam","Myanmar"],"answer":"B","explain":"东帝汶于 2025 年 10 月加入。p.7–8。","distractors":"看入盟时间。柬埔寨、文莱和缅甸都是更早加入的成员。东帝汶是课件所列第 11 个成员。"},{"id":"drill-73","set":"drill","chapter":"8","number":73,"topic":"diplomacy","level":"C1","stem":"Which mission is linked to Malaysia’s MALBATT contingent in Lebanon?","options":["UNIFIL","UNPROFOR","ONUC","CHOGM"],"answer":"A","explain":"黎巴嫩南部的 MALBATT 属于 UNIFIL。p.10。","distractors":"黎巴嫩是定位任务的地名。UNPROFOR 与前南斯拉夫相关，ONUC 对应刚果，CHOGM 是英联邦会议。"},{"id":"drill-74","set":"drill","chapter":"8","number":74,"topic":"diplomacy","level":"C1","stem":"Which role did Malaysia perform on four occasions, according to the slides?","options":["Permanent chair of the ASEAN Secretariat","Permanent membership of the UN Security Council","Chair of the Olympic Committee","Non-permanent membership of the UN Security Council"],"answer":"D","explain":"四届安理会非常任理事国任期。p.9。","distractors":"四次任期说明席位有期限。永久席位无法解释轮次，另两项也没有对应安理会经历。"},{"id":"drill-75","set":"drill","chapter":"8","number":75,"topic":"diplomacy","level":"C1","stem":"Which event illustrates Malaysia’s leadership within the OIC?","options":["The 1998 Commonwealth Games","The 10th Islamic Summit in 2003","The 46th ASEAN Summit in 2025","A UN peacekeeping patrol in Lebanon"],"answer":"B","explain":"2003 年主办伊斯兰峰会是 OIC 领导角色的例子。p.12。","distractors":"英联邦运动会、东盟峰会和联合国维和分属其他平台。伊斯兰峰会对应 OIC。"},{"id":"drill-76","set":"drill","chapter":"8","number":76,"topic":"diplomacy","level":"C3","stem":"What is SMART’s deployment after the 2023 earthquake an example of?","options":["Passport ranking","Regional tariff negotiations","International disaster relief","Domestic legislative review"],"answer":"C","explain":"赴土耳其搜救属于灾害应急与人道援助。p.14。","distractors":"地震后搜救面向受灾者的即时需求。出入境排名、关税谈判和国内立法都缺少现场救灾任务。"},{"id":"drill-77","set":"drill","chapter":"8","number":77,"topic":"diplomacy","level":"C2","stem":"Which statement correctly distinguishes the WTO from RCEP?","options":["The WTO administers Commonwealth scholarships and RCEP oversees tours.","The two names refer to the same agreement.","The WTO is an ASEAN summit and RCEP is a UN mission.","The WTO provides a global trade rules framework and RCEP is a regional trade agreement."],"answer":"D","explain":"WTO 是全球规则框架，RCEP 是区域贸易协定。p.16。","distractors":"区分覆盖范围和制度形式。WTO 的全球框架与 RCEP 的区域协定各有功能，均涉及国际贸易。"},{"id":"drill-78","set":"drill","chapter":"8","number":78,"topic":"diplomacy","level":"C4","stem":"What explains why passport rankings may differ between the two indices in the slides?","options":["Different methodologies and travel-access criteria","Different populations of the passport-holding country","A shared score and identical definitions","The number of seats in Parliament"],"answer":"A","explain":"统计口径与准入分类不同带来不同排名。p.17。","distractors":"比较排名先比较方法与准入类别。同一国家的旅行便利度可因落地签等类别的计入方式而获得不同排序。"},{"id":"drill-79","set":"drill","chapter":"9","number":79,"topic":"future","level":"C1","stem":"Which organisation in the youth development examples is associated with technology commercialisation?","options":["MDEC","MRANTI","ASEAN","UNIFIL"],"answer":"B","explain":"MRANTI 连接研究创新与商业应用。题干的 commercialisation 指让科技成果进入实际市场。课件 p.13。","distractors":"MDEC 联系数字经济，ASEAN 是区域组织，UNIFIL 属维和行动。"},{"id":"drill-80","set":"drill","chapter":"9","number":80,"topic":"future","level":"C3","stem":"A coastal district faces rising sea levels. Which proposal primarily supports climate adaptation?","options":["Publish a new tourism logo","Count factory robots","Track only total national exports","Map low-lying areas and improve local flood preparedness"],"answer":"D","explain":"低洼地区更易遭受沿海洪涝。先识别受威胁地区，再改善当地防灾准备，能直接降低脆弱性。课件 p.9。","distractors":"品牌宣传服务旅游，机器人数量反映自动化，出口额反映贸易。三者都没有干预沿海风险。"}]}</script>
+<script>(() => {
+  'use strict';
+  const bank = JSON.parse(document.getElementById('bank').textContent);
+  const { questions, sets, chapters, levels, topics } = bank;
+  const $ = id => document.getElementById(id);
+  const alphabet = 'ABCD';
+  const storageKey = 'citra1052:practice:v1';
+  const firstDelay = 20 * 60 * 1000;
+  const secondDelay = 24 * 60 * 60 * 1000;
+  const examDuration = 25 * 60 * 1000;
+  const papers = Object.fromEntries(Object.keys(sets).map(set => [set, questions.filter(q => q.set === set)]));
+  const timedSets = Object.entries(sets).filter(([id]) => papers[id].length === 20);
+  const chapterSizes = Object.fromEntries(Object.keys(chapters).map(id => [id, questions.filter(q => q.chapter === id).length]));
+  const modeButtons = [...document.querySelectorAll('[data-mode]')];
+  const filters = ['set', 'chapter', 'topic', 'level'];
+  let mode = 'smart';
+  let card = null;
+  let choosingPaper = false;
+  let state = loadState();
+
+  function loadState(fallback = { turn: 0, records: {} }) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (!raw) return fallback;
+      if (!Number.isSafeInteger(raw.turn) || raw.turn < 0 || !raw.records || Array.isArray(raw.records)) return fallback;
+      const records = {};
+      for (const q of questions) {
+        const record = raw.records[q.id];
+        if (record && (record.attempts > 0 || record.result === 'unanswered') && Number.isSafeInteger(record.lastTurn)) records[q.id] = record;
+      }
+      return { turn: raw.turn, records, exam: readExam(raw.exam) };
+    } catch {
+      $('storage-warning').hidden = false;
+      return fallback;
+    }
+  }
+
+  function readExam(exam) {
+    const paper = Object.hasOwn(papers, exam?.set) ? papers[exam.set] : null;
+    if (paper?.length !== 20 || !Number.isFinite(exam.startedAt)) return null;
+    const answers = {};
+    for (const q of paper) {
+      const answer = exam.answers?.[q.id];
+      if (/^[A-D]$/.test(answer)) answers[q.id] = answer;
+    }
+    return {
+      set: exam.set,
+      startedAt: exam.startedAt,
+      remaining: Number.isFinite(exam.remaining) && exam.remaining > 0 && exam.remaining <= examDuration ? exam.remaining : null,
+      position: Number.isInteger(exam.position) && paper[exam.position] ? exam.position : 0,
+      answers,
+      submittedAt: Number.isFinite(exam.submittedAt) ? exam.submittedAt : null,
+      timedOut: Boolean(exam.timedOut),
+    };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      $('storage-warning').hidden = false;
+    }
+  }
+
+  function due(record, now, turn = state.turn) {
+    return record?.pending && (turn >= record.dueTurn || now >= record.dueAt);
+  }
+
+  function recordAnswer(question, selected, unsure, now, beforeTurn) {
+    const previous = state.records[question.id];
+    const result = selected !== question.answer ? 'wrong' : unsure ? 'unsure' : 'correct';
+    const eligible = due(previous, now, beforeTurn);
+    const next = {
+      attempts: (previous?.attempts ?? 0) + 1,
+      mistakes: (previous?.mistakes ?? 0) + Number(result === 'wrong'),
+      uncertainties: (previous?.uncertainties ?? 0) + Number(result === 'unsure'),
+      lastTurn: state.turn,
+      result,
+      lastMiss: result === 'wrong' ? selected : previous?.lastMiss,
+      pending: previous?.pending ?? false,
+      reviewWins: previous?.reviewWins ?? 0,
+      dueTurn: previous?.dueTurn ?? 0,
+      dueAt: previous?.dueAt ?? 0,
+    };
+    let reviewMessage = '';
+    if (result !== 'correct') {
+      next.pending = true;
+      next.reviewWins = 0;
+      next.dueTurn = state.turn + 3;
+      next.dueAt = now + firstDelay;
+      reviewMessage = '已排入下一轮复练。';
+    } else if (eligible) {
+      ++next.reviewWins;
+      next.pending = next.reviewWins < 2;
+      next.dueTurn = next.pending ? state.turn + 6 : 0;
+      next.dueAt = next.pending ? now + secondDelay : 0;
+      reviewMessage = next.pending ? '完成第一轮巩固。稍后再独立答对一次。' : '两轮巩固已完成。';
+    } else if (next.pending) {
+      reviewMessage = '这次答对了，仍保留原定的复练时间。';
+    }
+    state.records[question.id] = next;
+    return { selected, result, reviewMessage };
+  }
+
+  function queueBlank(q, now) {
+    const prior = state.records[q.id];
+    if (prior?.pending) return;
+    state.records[q.id] = {
+      attempts: prior?.attempts ?? 0, mistakes: prior?.mistakes ?? 0,
+      uncertainties: prior?.uncertainties ?? 0, lastTurn: state.turn,
+      pending: true, result: 'unanswered', dueAt: now, dueTurn: state.turn, reviewWins: 0,
+    };
+  }
+
+  function getPool() {
+    return questions.filter(q => filters.every(key => !$(key).value || q[key] === $(key).value));
+  }
+
+  function learningProfile() {
+    const topicRisk = new Map();
+    const levelRisk = new Map();
+    const coverage = new Map();
+    for (const q of questions) {
+      const r = state.records[q.id];
+      if (!r) continue;
+      const weight = r.pending ? 1 + Math.min(r.mistakes, 3) + (r.result === 'unsure' ? 1 : 0) : 0;
+      topicRisk.set(q.topic, (topicRisk.get(q.topic) ?? 0) + weight);
+      levelRisk.set(q.level, (levelRisk.get(q.level) ?? 0) + weight);
+      if (r.attempts) coverage.set(q.chapter, (coverage.get(q.chapter) ?? 0) + 1);
+    }
+    return { topicRisk, levelRisk, coverage };
+  }
+
+  function recommend(pool, previous) {
+    const now = Date.now();
+    const scope = mode === 'wrong' ? pool.filter(q => state.records[q.id]?.pending) : pool;
+    const candidates = scope.length > 1 ? scope.filter(q => q.id !== previous) : scope;
+    if (!candidates.length) return null;
+    const pending = candidates.filter(q => state.records[q.id]?.pending);
+    const realMiss = r => r.result === 'wrong' || r.result === 'unsure';
+    const misses = pending.filter(q => realMiss(state.records[q.id]));
+    const priority = mode === 'wrong' && misses.length ? misses : pending;
+    const dueItems = priority.filter(q => due(state.records[q.id], now));
+    if (dueItems.length) {
+      dueItems.sort((a, b) => state.records[b.id].mistakes - state.records[a.id].mistakes
+        || state.records[a.id].dueAt - state.records[b.id].dueAt);
+      const q = dueItems[0];
+      const reason = state.records[q.id].result === 'unanswered'
+        ? '这道题在模拟卷里留空了。现在补练一次。'
+        : '这道错题或不确定题已到复练时间。闭卷作答，检查能否稳定判断。';
+      return { question: q, reason };
+    }
+    if (mode === 'wrong') {
+      const q = priority.sort((a, b) => state.records[a.id].dueAt - state.records[b.id].dueAt)[0];
+      return q ? { question: q, reason: '提前复练。到间隔后再答对一次，才会计入巩固。' } : null;
+    }
+    const unseen = candidates.filter(q => !state.records[q.id]);
+    if (unseen.length) {
+      const { topicRisk, levelRisk, coverage } = learningProfile();
+      const lastChapter = questions.find(q => q.id === previous)?.chapter;
+      const score = q => (topicRisk.get(q.topic) ?? 0) * 8
+        + (levelRisk.get(q.level) ?? 0) * 0.75
+        - (coverage.get(q.chapter) ?? 0) * 20 / chapterSizes[q.chapter]
+        + Number(q.set === timedSets[0][0]) * 0.25
+        - Number(q.chapter === lastChapter);
+      const q = unseen.sort((a, b) => score(b) - score(a))[0];
+      const rationale = topicRisk.get(q.topic) > 0
+        ? '你在「' + topics[q.topic] + '」有待巩固记录。先用这道同类新题检查是否会迁移。'
+        : '这道题还没练过，优先补足章节覆盖。';
+      return { question: q, reason: rationale };
+    }
+    const refresh = candidates.filter(q => !state.records[q.id]?.pending);
+    if (!refresh.length) {
+      const q = pending.sort((a,b) => state.records[a.id].dueAt - state.records[b.id].dueAt)[0];
+      return q ? {question:q, reason:'当前范围只有待巩固题，可提前复练。'} : null;
+    }
+    const oldest = refresh.sort((a, b) => state.records[a.id].lastTurn - state.records[b.id].lastTurn)[0];
+    return { question: oldest, reason: '这个范围已覆盖，回顾较久没练过的题。' };
+  }
+
+  function renderProgress() {
+    const records = Object.values(state.records);
+    const attempted = records.filter(r => r.attempts > 0);
+    const graded = attempted.filter(r => r.result !== 'unanswered');
+    const latestCorrect = graded.filter(r => r.result !== 'wrong').length;
+    const awaiting = records.filter(r => r.pending);
+    $('coverage').textContent = attempted.length + ' / ' + questions.length;
+    $('coverage-bar').max = questions.length;
+    $('coverage-bar').value = attempted.length;
+    $('accuracy').textContent = graded.length ? Math.round(latestCorrect / graded.length * 100) + '%' : '—';
+    const now = Date.now();
+    $('pending').textContent = awaiting.length + ' / ' + awaiting.filter(r => due(r, now)).length;
+    const { topicRisk, coverage } = learningProfile();
+    $('chapter-book').hidden = activeExam();
+    $('chapter-progress').replaceChildren(...Object.entries(chapters).map(([id,title]) => {
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.textContent=id+' '+title;
+      const count=document.createElement('span');
+      count.textContent=(coverage.get(id)||0)+' / '+chapterSizes[id];
+      btn.append(count);
+      btn.onclick=()=>{
+        for(const key of filters) $(key).value=key==='chapter'?id:'';
+        switchMode('smart');
+        $('stem').focus();
+      };
+      return btn;
+    }));
+    const ranked = [...topicRisk].filter(([, risk]) => risk > 0).sort((a, b) => b[1] - a[1]);
+    $('weakness').replaceChildren();
+    for (const [topic] of ranked.slice(0, 3)) {
+      const matching = questions.filter(q => q.topic === topic && state.records[q.id]?.pending).length;
+      listItem($('weakness'), topics[topic] + ' · ' + matching + ' 道待巩固');
+    }
+    if (!ranked.length) listItem($('weakness'), records.length ? '目前没有待巩固题。' : '答错或标记不确定后，薄弱知识点会出现在这里。');
+    $('review-book').hidden = activeExam();
+    $('review-count').textContent = '（' + awaiting.length + '）';
+    if (activeExam()) $('review-book').open = false;
+    if ($('review-book').open) renderReviewBook();
+  }
+
+  function renderReviewBook() {
+    const container = $('review-list');
+    container.replaceChildren();
+    if (activeExam()) return;
+    const now = Date.now();
+    const entries = questions.filter(q => state.records[q.id]?.pending);
+    entries.sort((a, b) => {
+      const left = state.records[a.id], right = state.records[b.id];
+      return Number(due(right, now)) - Number(due(left, now))
+        || right.mistakes - left.mistakes || left.dueAt - right.dueAt;
+    });
+    if (!entries.length) container.textContent = '答错、未答和标记不确定的题会出现在这里。';
+    for (const q of entries) {
+      const r = state.records[q.id];
+      const item = document.createElement('details');
+      item.className = 'review-entry';
+      const label = document.createElement('summary');
+      const status = {wrong:'答错',unsure:'不确定',unanswered:'未答',correct:r.reviewWins===1?'已巩固一次':'待间隔复练'}[r.result];
+      label.textContent = sets[q.set] + ' Q' + q.number + ' · ' + topics[q.topic] + ' · ' + status
+        + (due(r, now) ? ' · 已到期' : '');
+      item.append(label);
+      const add = text => {
+        const p = document.createElement('p');
+        p.textContent = text;
+        item.append(p);
+      };
+      add(q.stem);
+      if (alphabet.includes(r.lastMiss) && r.lastMiss) add('上次错选 ' + r.lastMiss + '. ' + q.options[alphabet.indexOf(r.lastMiss)]);
+      add('正确选项 ' + q.answer + '. ' + q.options[alphabet.indexOf(q.answer)]);
+      add(q.explain);
+      add(q.distractors);
+      add('第 ' + q.chapter + ' 章 · 累计错 ' + r.mistakes + ' 次 · 间隔巩固 ' + r.reviewWins + ' / 2');
+      container.append(item);
+    }
+  }
+
+  function listItem(container, value) {
+    const item = document.createElement('li');
+    item.textContent = value;
+    container.append(item);
+  }
+
+  function setOptions(id, entries, all) {
+    const select = $(id);
+    select.replaceChildren(new Option(all, ''), ...entries.map(([value, label]) => new Option(label, value)));
+  }
+
+  function activeExam() {
+    return state.exam?.submittedAt === null && !state.exam.remaining;
+  }
+
+  function pausedExam() {
+    return state.exam?.submittedAt === null && Boolean(state.exam.remaining);
+  }
+
+  function pauseExam() {
+    state=loadState(state);
+    if (!activeExam()) return true;
+    const left=state.exam.startedAt+examDuration-Date.now();
+    if(left<=0){submitExam();return false;}
+    state.exam.remaining=Math.min(examDuration,left);
+    saveState();
+    return true;
+  }
+
+  function pauseText(){
+    if(!pausedExam()) return '';
+    const s=Math.ceil(state.exam.remaining/1000);
+    return sets[state.exam.set]+' 已暂停 · 已答 '+Object.keys(state.exam.answers).length+'/20 · 剩余 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  }
+
+  function showHome() {
+    state=loadState(state);
+    if(activeExam()) {switchMode('timed');return;}
+    mode='home';
+    card=null;
+    $('workspace').hidden=true;
+    $('entrance').hidden=false;
+    const records=Object.values(state.records);
+    $('home-summary').textContent='已练 '+records.filter(r=>r.attempts).length+' / '+questions.length+' 题　·　待巩固 '+records.filter(r=>r.pending).length+' 题'+(pausedExam()?'　｜　'+pauseText():'');
+    $('enter-exam-label').textContent=pausedExam()?'查看暂停的试卷 →':'选择试卷 →';
+    window.scrollTo(0,0);
+  }
+
+  function refreshNavigation() {
+    const running = activeExam();
+    $('workspace').hidden=false;
+    $('entrance').hidden=true;
+    $('choose-mode').textContent=running?'暂停并返回首页':'返回首页';
+    $('pause-note').hidden=!pausedExam();
+    $('pause-note').textContent=pauseText();
+    $('pause-exam').hidden=!running;
+    for (const button of modeButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      button.disabled = running && button.dataset.mode !== 'timed';
+    }
+    $('practice-filters').hidden = mode === 'timed';
+    $('timed-panel').hidden = mode !== 'timed';
+  }
+
+  function startExam() {
+    state = loadState(state);
+    if (activeExam()) {
+      switchMode('timed');
+      return;
+    }
+    if(pausedExam()) {
+      state.exam.startedAt=Date.now()+state.exam.remaining-examDuration;
+      state.exam.remaining=null;
+      choosingPaper=false;
+      saveState();
+      renderExam(true);
+      return;
+    }
+    const set = $('timed-set').value;
+    if (papers[set]?.length !== 20) return;
+    state.exam = { set, startedAt: Date.now(), position: 0, answers: {}, submittedAt: null, timedOut: false };
+    choosingPaper = false;
+    saveState();
+    refreshNavigation();
+    renderExam(true);
+  }
+
+  function submitExam() {
+    const shown = state.exam;
+    state = loadState(state);
+    const exam = state.exam;
+    if (!activeExam() || exam.startedAt !== shown?.startedAt || exam.set !== shown.set) {
+      switchMode('timed');
+      return;
+    }
+    const now = Date.now();
+    const answered = papers[exam.set].filter(q => exam.answers[q.id]);
+    const beforeTurn = state.turn;
+    state.turn += answered.length;
+    for (const q of answered) recordAnswer(q, exam.answers[q.id], false, now, beforeTurn);
+    for (const q of papers[exam.set]) if (!exam.answers[q.id]) queueBlank(q, now);
+    exam.submittedAt = now;
+    exam.timedOut = now >= exam.startedAt + examDuration;
+    exam.position = 0;
+    saveState();
+    refreshNavigation();
+    renderExam();
+    $('timed-title').focus();
+  }
+
+  function tickClock() {
+    if (mode !== 'timed' || !activeExam()) return false;
+    const seconds = Math.max(0, Math.ceil((state.exam.startedAt + examDuration - Date.now()) / 1000));
+    if (!seconds) {
+      submitExam();
+      return true;
+    }
+    const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const remaining = minutes + ':' + String(seconds % 60).padStart(2, '0');
+    if ($('timed-clock').textContent !== remaining) $('timed-clock').textContent = remaining;
+    $('timed-clock').toggleAttribute('data-short', seconds <= 60);
+    return false;
+  }
+
+  function renderExamGrid() {
+    const exam = state.exam;
+    const paper = papers[exam.set];
+    const answered = Object.keys(exam.answers).length;
+    const blank = paper.length - answered;
+    const score = paper.filter(q => exam.answers[q.id] === q.answer).length;
+    const finished = !activeExam();
+    $('timed-title').textContent = sets[exam.set] + (finished ? ' · ' + score + ' / ' + paper.length + ' 分' : '');
+    $('timed-summary').textContent = finished
+      ? (exam.timedOut ? '时间到，已自动交卷。' : '已交卷。') + '答对 ' + score + ' 道，答错 ' + (answered - score) + ' 道，未答 ' + blank + ' 道。'
+      : '已答 ' + answered + ' / ' + paper.length + ' 题';
+    const statusNames = { blank: '未答', answered: '已答', wrong: '答错', correct: '答对' };
+    const numberButtons = paper.map((q, index) => {
+      const selected = exam.answers[q.id];
+      const status = !selected ? 'blank' : !finished ? 'answered' : selected === q.answer ? 'correct' : 'wrong';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.position = index;
+      button.dataset.status = status;
+      button.setAttribute('aria-label', '第 ' + q.number + ' 题，' + statusNames[status]);
+      if (index === exam.position) button.setAttribute('aria-current', 'step');
+      button.textContent = String(q.number);
+      return button;
+    });
+    $('timed-grid').replaceChildren(...numberButtons);
+  }
+
+  function renderExam(focus = false) {
+    const exam = state.exam;
+    const setup = !exam || pausedExam() || (choosingPaper && !activeExam());
+    $('timed-start').textContent=pausedExam()?'继续计时':'开始计时';
+    $('timed-set').disabled=pausedExam();
+    if(pausedExam()) $('timed-set').value=exam.set;
+    refreshNavigation();
+    $('timed-setup').hidden = !setup;
+    $('timed-return').hidden = !exam?.submittedAt;
+    $('timed-run').hidden = setup;
+    $('timed-confirm').hidden = true;
+    $('empty').hidden = true;
+    $('card').hidden = setup;
+    if (setup) {
+      card = null;
+      renderProgress();
+      return;
+    }
+    if (tickClock()) return;
+    const q = papers[exam.set][exam.position];
+    const selected = exam.answers[q.id];
+    const finished = !activeExam();
+    const result = !selected ? 'unanswered' : selected === q.answer ? 'correct' : 'wrong';
+    card = {
+      question: q,
+      position: exam.position,
+      selected,
+      review: finished ? { selected, result, reviewMessage: '' } : undefined,
+    };
+    $('timed-clock').hidden = finished;
+    $('timed-submit').hidden = finished;
+    $('timed-restart').hidden = !finished;
+    $('breakdown').hidden = !finished;
+    $('breakdown').replaceChildren();
+    if(finished) for(const [id,label] of Object.entries(levels)){
+      const part=papers[exam.set].filter(item=>item.level===id);
+      const result=document.createElement('span');
+      result.textContent=label+'  '+part.filter(item=>exam.answers[item.id]===item.answer).length+' / '+part.length;
+      $('breakdown').append(result);
+    }
+    $('timed-review-wrong').hidden = !finished || !papers[exam.set].some(q => state.records[q.id]?.pending);
+    renderExamGrid();
+    renderCard();
+    renderProgress();
+    if (focus) $('stem').focus();
+  }
+
+  function selectExamAnswer(letter) {
+    const q = card.question;
+    const startedAt = state.exam.startedAt;
+    state = loadState(state);
+    if (!activeExam() || state.exam.set !== q.set || state.exam.startedAt !== startedAt) {
+      renderExam();
+      return;
+    }
+    if (tickClock() || !/^[A-D]$/.test(letter)) return;
+    state.exam.answers[q.id] = letter;
+    saveState();
+    $('timed-confirm').hidden = true;
+    renderExamGrid();
+  }
+
+  function goToExamQuestion(position) {
+    state = loadState(state);
+    const exam = state.exam;
+    if (!exam || !papers[exam.set][position] || tickClock()) return;
+    exam.position = position;
+    saveState();
+    renderExam(true);
+  }
+
+  function askToSubmitExam() {
+    state = loadState(state);
+    if (!activeExam() || tickClock()) return;
+    const blank = papers[state.exam.set].length - Object.keys(state.exam.answers).length;
+    if (!blank) {
+      submitExam();
+      return;
+    }
+    $('timed-confirm-text').textContent = '还有 ' + blank + ' 道题未作答，交卷后这些题计 0 分。';
+    $('timed-confirm').hidden = false;
+    $('timed-confirm-button').focus();
+  }
+
+  function switchMode(next) {
+    state = loadState(state);
+    if (mode !== 'timed') choosingPaper = mode==='home' && next==='timed';
+    mode = activeExam() ? 'timed' : next;
+    refreshNavigation();
+    if (mode === 'timed') {
+      renderExam();
+      return;
+    }
+    if (mode === 'ordered' && !$('set').value) $('set').value = timedSets[0][0];
+    go(0, false);
+  }
+
+  function move(delta = 1) {
+    if (mode === 'timed') {
+      goToExamQuestion(card.position + delta);
+      return;
+    }
+    go(mode === 'ordered' ? card.position + delta : 0, true, card.question.id);
+  }
+
+  function go(position, focus, previous = '') {
+    state = loadState(state);
+    const pool = getPool();
+    const choice = mode === 'ordered'
+      ? (pool[position] ? { question: pool[position], reason: '', position } : null)
+      : recommend(pool, previous);
+    card = choice;
+    $('card').hidden = !card;
+    $('empty').hidden = Boolean(card);
+    if (card) {
+      renderCard();
+      if (focus) $('stem').focus();
+    } else {
+      const finished = mode === 'ordered' && pool.length > 0;
+      $('empty-title').textContent = finished ? '已到本卷最后一题' : mode === 'wrong' ? '这个范围暂无待巩固题' : '这个范围暂时没有可练的题';
+      $('empty-text').textContent = finished ? '可重练本卷，或换一套试卷。' : '可以调整筛选，或返回全范围推荐。';
+      $('restart').textContent = finished ? '重练本卷' : '查看全部推荐';
+      if (focus) $('empty-title').focus();
+    }
+    renderProgress();
+  }
+
+  function renderCard() {
+    const q = card.question;
+    const review = card.review;
+    const timed = mode === 'timed';
+    const ordered = mode === 'ordered';
+    const origin = sets[q.set] + ' · 第 ' + q.number + ' 题';
+    $('item-origin').textContent = ordered ? origin + ' · ' + (card.position + 1) + '/' + getPool().length : origin;
+    $('item-category').textContent = 'Ch' + q.chapter + ' · ' + levels[q.level];
+    $('reason').hidden = !card.reason;
+    $('reason').textContent = card.reason;
+    $('stem').textContent = q.stem;
+    $('guess-row').hidden = timed;
+    $('guess').checked = Boolean(card.unsure);
+    $('guess').disabled = Boolean(review);
+    $('options').replaceChildren();
+    q.options.forEach((choice, index) => {
+      const letter = alphabet[index];
+      const label = document.createElement('label');
+      label.className = 'option';
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'choice';
+      radio.value = letter;
+      radio.checked = (review?.selected ?? card.selected) === letter;
+      radio.disabled = Boolean(review);
+      const wording = document.createElement('span');
+      wording.textContent = letter + '. ' + choice;
+      if (review && letter === q.answer) label.dataset.mark = 'correct';
+      if (review && review.result === 'wrong' && review.selected === letter) label.dataset.mark = 'miss';
+      label.append(radio, wording);
+      $('options').append(label);
+    });
+    $('previous').hidden = !(timed || ordered) || card.position === 0;
+    $('grade').hidden = timed || Boolean(review);
+    $('grade').disabled = true;
+    $('skip').hidden = timed || Boolean(review);
+    $('next').hidden = timed ? card.position === papers[q.set].length - 1 : !review;
+    $('feedback').hidden = !review;
+    if (review) {
+      $('feedback').dataset.result = review.result;
+      const label = { wrong: '答错了。', unsure: '答对了，已标记不确定。', correct: '回答正确。', unanswered: '这题未作答。' };
+      $('feedback-title').textContent = (label[review.result] + review.reviewMessage).trim();
+      $('answer-text').textContent = q.answer + '. ' + q.options[alphabet.indexOf(q.answer)];
+      $('explain').textContent = q.explain;
+      $('distractors').textContent = q.distractors;
+      $('reference').textContent = sets[q.set] + ' Q' + q.number + ' · Chapter ' + q.chapter + ' ' + chapters[q.chapter];
+    }
+  }
+
+  $('total').textContent = questions.length;
+  $('review-book').addEventListener('toggle', renderReviewBook);
+  setOptions('set', Object.entries(sets), '全部题库');
+  setOptions('chapter', Object.entries(chapters).map(([n, title]) => [n, 'Ch' + n + ' · ' + title]), '全部章节');
+  setOptions('level', Object.entries(levels), '全部层级');
+  setOptions('topic', Object.entries(topics), '全部知识点');
+  $('timed-set').replaceChildren(...timedSets.map(([id, label]) => new Option(label, id)));
+  if (state.exam) $('timed-set').value = state.exam.set;
+  for (const button of modeButtons) button.addEventListener('click', () => switchMode(button.dataset.mode));
+  for (const id of filters) $(id).addEventListener('change', () => go(0, false));
+  $('options').addEventListener('change', event => {
+    if (mode === 'timed') selectExamAnswer(event.target.value);
+    else $('grade').disabled = false;
+  });
+  $('answer-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!card || card.review || mode === 'timed') return;
+    state = loadState(state);
+    if (activeExam()) {
+      switchMode('timed');
+      return;
+    }
+    const selected = new FormData(event.currentTarget).get('choice');
+    if (!selected) return;
+    card.unsure = $('guess').checked;
+    const beforeTurn = state.turn++;
+    card.review = recordAnswer(card.question, selected, card.unsure, Date.now(), beforeTurn);
+    saveState();
+    renderCard();
+    renderProgress();
+    $('feedback-title').focus();
+  });
+  $('skip').addEventListener('click', () => move());
+  $('next').addEventListener('click', () => move());
+  $('previous').addEventListener('click', () => move(-1));
+  $('enter-free').addEventListener('click', ()=>{
+    for(const key of filters) $(key).value='';
+    switchMode('smart');
+  });
+  $('enter-timed').addEventListener('click', ()=>switchMode('timed'));
+  $('sample-practice').addEventListener('click', ()=>{
+    for(const key of filters) $(key).value='';
+    $('set').value='sample';
+    switchMode('ordered');
+  });
+  $('pause-exam').addEventListener('click', ()=>{
+    if(pauseExam()) {
+      for(const key of filters) $(key).value='';
+      switchMode('smart');
+      window.scrollTo(0,0);
+    }
+  });
+  $('choose-mode').addEventListener('click', ()=>{if(pauseExam())showHome();});
+  $('timed-start').addEventListener('click', startExam);
+  $('timed-submit').addEventListener('click', askToSubmitExam);
+  $('timed-confirm-button').addEventListener('click', submitExam);
+  $('timed-continue').addEventListener('click', () => {
+    $('timed-confirm').hidden = true;
+    $('stem').focus();
+  });
+  $('timed-return').addEventListener('click', () => {
+    choosingPaper = false;
+    renderExam();
+    $('timed-title').focus();
+  });
+  $('timed-restart').addEventListener('click', () => {
+    choosingPaper = true;
+    renderExam();
+    $('timed-set').focus();
+  });
+  $('timed-review-wrong').addEventListener('click', () => {
+    for (const id of filters) $(id).value = '';
+    $('set').value = state.exam.set;
+    switchMode('wrong');
+  });
+  $('timed-grid').addEventListener('click', event => {
+    const button = event.target.closest('[data-position]');
+    if (button) goToExamQuestion(Number(button.dataset.position));
+  });
+  $('restart').addEventListener('click', () => {
+    if (mode === 'ordered' && getPool().length) {
+      go(0, true);
+    } else {
+      for (const id of filters) $(id).value = '';
+      switchMode('smart');
+      $('stem').focus();
+    }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== storageKey) return;
+    state = loadState(state);
+    if (activeExam() || mode === 'timed') switchMode('timed');
+    else if(mode==='home') showHome();
+    else renderProgress();
+  });
+  if(activeExam()) switchMode('timed'); else showHome();
+  window.setInterval(tickClock, 250);
+})();
+</script>
+</body>
+</html>
