@@ -117,6 +117,58 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
 #choose-mode{margin-left:auto;font-size:.9rem}
 #pause-note{padding:9px 13px;margin:0 0 12px;border:1px solid #dfcb98;background:#fff4d8;border-radius:9px;color:#67481a}
 @media(max-width:620px){.paths{grid-template-columns:1fr;gap:12px;margin:5px 0 12px}.path{gap:7px}.path span{margin-bottom:1px;font-size:.93rem}.path svg{width:31px;height:31px}#choose-mode{margin-left:0;grid-column:1/-1}.home-note{font-size:.87rem}}
+#round-position{color:var(--green);font-weight:700}
+#round-end{min-height:calc(100svh - 82px);display:grid;align-content:center;gap:20px;padding:32px 0;text-align:center}
+.celebration{display:grid;grid-template-columns:1fr minmax(390px,1.8fr) 1fr;gap:clamp(16px,3vw,38px);align-items:center}
+.congrats{grid-column:2;grid-row:1;padding:15px 0}
+#round-end h2{font-size:clamp(1.6rem,3.15vw,2.35rem);margin:12px 0;line-height:1.4;color:#194e40;outline:none;letter-spacing:-.025em}
+.round-emblem{display:block;width:128px;margin:0 auto 18px}
+.round-option{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:20px 8px;border-radius:16px;min-height:110px;font-size:1.08rem}
+.round-option span{font-weight:400;font-size:.83rem}
+#round-similar{grid-column:1;grid-row:1}
+#round-home{grid-column:3;grid-row:1}
+#round-similar:disabled{opacity:.65}
+#round-label,#round-note{font-size:.92rem;color:var(--muted)}
+.round-stats{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0;gap:6px}
+.round-stats div{display:grid;text-align:center;border-radius:10px;background:#f1f1eb;padding:11px 3px}
+.round-stats div:first-child{background:var(--wash);color:var(--green)}
+.round-stats dd{margin:0;order:-1;font-size:1.55rem;font-weight:700}
+.round-stats dt{font-size:.86rem}
+#round-end .actions{justify-content:center;padding-top:10px}
+#round-end details{color:var(--muted);font-size:.93rem}
+#round-end details summary{cursor:pointer;display:list-item;padding:10px}
+.finishing .intro,.finishing .modes,.finishing #practice-filters,.finishing #pause-note,.finishing .rail,.finishing .page-footer{display:none}
+.finishing .layout{display:block}
+@media(max-width:800px){.celebration{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.congrats{grid-column:1/-1}.round-option{min-height:92px;padding:12px 4px}#round-similar{grid-row:2}#round-home{grid-column:2;grid-row:2}.round-emblem{width:100px}.round-option span{font-size:.77rem}#round-end{padding:14px 0}}
+.score-header{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:15px;flex-wrap:wrap}
+.score-header label{font-size:.9rem;display:flex;align-items:center;gap:8px}
+#goal-rate{width:auto;min-height:38px}
+#paper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.paper-choice{display:grid;gap:6px;padding:13px 15px;text-align:left;color:var(--text);border-radius:12px;align-content:start}
+.paper-choice[aria-pressed=true]{box-shadow:0 0 0 2px var(--green) inset;background:#f2f8ef;border-color:transparent}
+.paper-choice>span{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;justify-content:space-between}
+.paper-choice small{color:var(--muted);font-weight:400;font-size:.84rem}
+.paper-choice b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.paper-choice em{background:#efeee7;border-radius:6px;color:#545c50;padding:2px 7px;font-size:.79rem;font-style:normal}
+[data-state=low] em{background:#f9e4ce;color:#863c12}
+[data-state=good] em{background:#dceede;color:#205438}
+[data-state=paused] em{background:#e0edf8;color:#205881}
+#timed-setup .timed-setup{background:var(--white);padding:10px 0;border-top:1px solid var(--line)}
+#timed-panel:not([hidden]):has(#timed-setup:not([hidden])) + .layout{display:none}
+#paper-log{margin-top:8px;color:var(--muted);font-size:.9rem}
+#paper-log summary{cursor:pointer}
+#paper-log ol{max-height:170px;overflow:auto}
+@media(max-width:850px){#paper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){#paper-grid{gap:7px}.paper-choice{padding:10px;font-size:.91rem}.paper-choice b{font-size:1.13rem}.paper-choice small{font-size:.77rem}.paper-choice>span{gap:4px}.paper-choice em{font-size:.75rem}#timed-setup .timed-setup label{display:block;min-width:0;flex:1;font-size:0}#timed-set{font-size:16px}#timed-return{flex-basis:100%}#timed-setup .timed-setup{gap:5px}}
+@media(max-width:570px){
+  #paper-grid{grid-template-columns:1fr;gap:6px}
+  .paper-choice{grid-template-columns:1fr auto;align-items:center;gap:2px 8px;padding:9px 12px}
+  .paper-choice>span:first-child{justify-content:flex-start;gap:6px}
+  .paper-choice>span:nth-child(2){grid-column:2;grid-row:1/3;display:grid;gap:0;justify-items:end}
+  .paper-choice>small{grid-column:1}
+  .paper-choice b{line-height:1.2}
+  .paper-choice[data-state=new] b{display:none}
+}
 </style>
 </head>
 <body>
@@ -164,6 +216,13 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     <h2>选择一套模拟卷</h2>
     <p>每套 20 道单选，按样卷分为记忆、理解、应用、分析各 5 题。练习计时 25 分钟，到时自动交卷。</p>
     <p>G 卷集中练样卷涉及的族群、语言与宗教景点。A–F 和 H 卷覆盖全部九章。</p>
+    <div class="score-header">
+      <strong id="paper-counts" aria-live="polite"></strong>
+      <label>复习目标 <select id="goal-rate"><option>60%</option><option>70%</option><option>75%</option><option selected>80%</option><option>85%</option><option>90%</option><option>95%</option><option>100%</option></select></label>
+    </div>
+    <div id="paper-grid" role="group" aria-label="试卷与最近正确率"></div>
+    <p>按最近一次限时交卷的正确率判断达标情况，未答题计零分。自由练习和复练单独记录。</p>
+    <details id="paper-log"><summary>查看所选试卷的历次成绩</summary><ol id="paper-log-list"></ol></details>
     <div class="timed-setup">
       <label for="timed-set">试卷<select id="timed-set"></select></label>
       <button id="timed-start" type="button" class="primary">开始计时</button>
@@ -190,7 +249,7 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
 <div class="layout">
   <div>
     <section id="card" class="panel card" aria-labelledby="stem" hidden>
-      <header class="card-meta"><strong id="item-origin"></strong><span id="item-category"></span></header>
+      <header class="card-meta"><strong id="item-origin"></strong><span id="round-position" hidden></span><span id="item-category"></span></header>
       <form id="answer-form" class="card-body" autocomplete="off">
         <p id="reason" class="reason" hidden></p>
         <h2 id="stem" lang="en" tabindex="-1"></h2>
@@ -210,6 +269,35 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
           <button id="next" type="button" class="primary" hidden>下一题 →</button>
         </footer>
       </form>
+    </section>
+    <section id="round-end" aria-labelledby="round-title" hidden>
+      <div class="celebration">
+      <div class="congrats">
+      <svg class="round-emblem" aria-hidden="true" viewBox="0 0 144 110" fill="none">
+        <circle cx="72" cy="56" r="51" fill="#dbe8d8"/><circle cx="72" cy="56" r="40" fill="#1d5846"/>
+        <path d="M52 56l14 14 27-30" stroke="#fffcf0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path fill="#c78b30" d="M19 8l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM126 65l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+        <path stroke="#54826c" d="M122 23l6-8M131 34l8-2M10 69l-6-3M22 89l-6 6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <p id="round-label"></p>
+      <h2 id="round-title" tabindex="-1">恭喜你完成本轮错题巩固！</h2>
+      <dl class="round-stats">
+        <div><dt>独立答对</dt><dd id="round-correct"></dd></div>
+        <div><dt>答错</dt><dd id="round-wrong"></dd></div>
+        <div><dt>答对存疑</dt><dd id="round-unsure"></dd></div>
+        <div><dt>跳过</dt><dd id="round-skip"></dd></div>
+      </dl>
+      <p id="round-note"></p>
+      </div>
+      <button class="round-option primary" id="round-similar" type="button">举一反三<span id="similar-count"></span></button>
+      <button class="round-option" id="round-home" type="button">返回主页<span>保留作答进度</span></button>
+      </div>
+      <details id="more-rounds"><summary>更多选择</summary><div class="actions">
+        <button id="retry-misses" type="button" class="primary"></button>
+        <button id="round-repeat" type="button">重练本轮全部</button>
+        <button id="round-score" type="button">回看本卷成绩与解析</button>
+        <button id="round-test" type="button">另选模拟卷</button>
+      </div></details>
     </section>
     <section id="empty" class="panel empty" aria-labelledby="empty-title" hidden>
       <h2 id="empty-title" tabindex="-1"></h2>
@@ -268,10 +356,11 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
   const filters = ['set', 'chapter', 'topic', 'level'];
   let mode = 'smart';
   let card = null;
+  let round = null;
   let choosingPaper = false;
   let state = loadState();
 
-  function loadState(fallback = { turn: 0, records: {} }) {
+  function loadState(fallback = { turn: 0, records: {}, scores:[], target:80 }) {
     try {
       const raw = JSON.parse(localStorage.getItem(storageKey) || 'null');
       if (!raw) return fallback;
@@ -281,7 +370,14 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
         const record = raw.records[q.id];
         if (record && (record.attempts > 0 || record.result === 'unanswered') && Number.isSafeInteger(record.lastTurn)) records[q.id] = record;
       }
-      return { turn: raw.turn, records, exam: readExam(raw.exam) };
+      const scores=Array.isArray(raw.scores)?raw.scores.filter(row=>row &&
+        timedSets.some(([set])=>row.set===set) && Number.isFinite(row.at) &&
+        Number.isInteger(row.right) && row.right>=0 && row.right<=20):[];
+      const target=[...$('goal-rate').options].some(opt=>parseInt(opt.value,10)===raw.target)?raw.target:80;
+      const restored={turn:raw.turn,records,exam:readExam(raw.exam),scores,target};
+      // Recover the last finished paper kept by the earlier single-exam format.
+      if(!Array.isArray(raw.scores) && restored.exam?.submittedAt) archiveScore(restored);
+      return restored;
     } catch {
       $('storage-warning').hidden = false;
       return fallback;
@@ -386,14 +482,10 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
 
   function recommend(pool, previous) {
     const now = Date.now();
-    const scope = mode === 'wrong' ? pool.filter(q => state.records[q.id]?.pending) : pool;
-    const candidates = scope.length > 1 ? scope.filter(q => q.id !== previous) : scope;
+    const candidates = pool.length > 1 ? pool.filter(q => q.id !== previous) : pool;
     if (!candidates.length) return null;
     const pending = candidates.filter(q => state.records[q.id]?.pending);
-    const realMiss = r => r.result === 'wrong' || r.result === 'unsure';
-    const misses = pending.filter(q => realMiss(state.records[q.id]));
-    const priority = mode === 'wrong' && misses.length ? misses : pending;
-    const dueItems = priority.filter(q => due(state.records[q.id], now));
+    const dueItems = pending.filter(q => due(state.records[q.id], now));
     if (dueItems.length) {
       dueItems.sort((a, b) => state.records[b.id].mistakes - state.records[a.id].mistakes
         || state.records[a.id].dueAt - state.records[b.id].dueAt);
@@ -402,10 +494,6 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
         ? '这道题在模拟卷里留空了。现在补练一次。'
         : '这道错题或不确定题已到复练时间。闭卷作答，检查能否稳定判断。';
       return { question: q, reason };
-    }
-    if (mode === 'wrong') {
-      const q = priority.sort((a, b) => state.records[a.id].dueAt - state.records[b.id].dueAt)[0];
-      return q ? { question: q, reason: '提前复练。到间隔后再答对一次，才会计入巩固。' } : null;
     }
     const unseen = candidates.filter(q => !state.records[q.id]);
     if (unseen.length) {
@@ -544,6 +632,7 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
   }
 
   function showHome() {
+    leaveRound();
     state=loadState(state);
     if(activeExam()) {switchMode('timed');return;}
     mode='home';
@@ -570,6 +659,64 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     }
     $('practice-filters').hidden = mode === 'timed';
     $('timed-panel').hidden = mode !== 'timed';
+  }
+
+  function archiveScore(snapshot) {
+    const {exam,scores}=snapshot;
+    const right=papers[exam.set].filter(q=>exam.answers[q.id]===q.answer).length;
+    scores.push({set:exam.set,at:exam.submittedAt,right});
+  }
+
+  function showPaperLog(){
+    const set=$('timed-set').value;
+    for(const tile of $('paper-grid').children) tile.setAttribute('aria-pressed',String(tile.dataset.paper===set));
+    const rows=state.scores.filter(row=>row.set===set).reverse();
+    $('paper-log').hidden=!rows.length;
+    $('paper-log').querySelector('summary').textContent=sets[set]+' · 查看历次成绩（'+rows.length+'）';
+    $('paper-log-list').replaceChildren();
+    for(const row of rows) listItem($('paper-log-list'),new Date(row.at).toLocaleString('zh-CN',{hour12:false})+'　'+row.right+' / 20　'+row.right*5+'%');
+  }
+
+  function renderPapers(){
+    $('goal-rate').value=state.target+'%';
+    let completed=0,low=0;
+    $('paper-grid').replaceChildren(...timedSets.map(([id,title])=>{
+      const rows=state.scores.filter(row=>row.set===id);
+      const last=rows.at(-1);
+      const paused=pausedExam() && id===state.exam.set;
+      const below=last && last.right*5<state.target;
+      if(last) completed++;
+      if(below) low++;
+      const tile=document.createElement('button');
+      tile.type='button';
+      tile.className='paper-choice';
+      tile.dataset.paper=id;
+      tile.dataset.state=paused?'paused':last?(below?'low':'good'):'new';
+      tile.disabled=pausedExam() && !paused;
+      const head=document.createElement('span');
+      const badge=document.createElement('em');
+      head.textContent=title.split(' · ')[0];
+      const priorActivity=papers[id].some(q=>state.records[q.id]);
+      badge.textContent=paused?'已暂停':last?(below?'待巩固':'已达标'):priorActivity?'无交卷记录':'未做';
+      head.append(badge);
+      const score=document.createElement('span');
+      const pct=document.createElement('b');
+      pct.textContent=last?last.right*5+'%':'—';
+      const info=document.createElement('small');
+      info.textContent=paused?'已答 '+Object.keys(state.exam.answers).length+'/20':last?'最近 '+last.right+' / 20':'暂无成绩';
+      score.append(pct,info);
+      const stats=document.createElement('small');
+      stats.textContent=last?'已完成 '+rows.length+' 次 · 最高 '+Math.max(...rows.map(r=>r.right))*5+'%':id==='g'?'样卷考点专项':id==='sample'?'Moodle 样卷原题':'九章综合练习';
+      tile.append(head,score,stats);
+      tile.onclick=()=>{
+        $('timed-set').value=id;
+        showPaperLog();
+        $('timed-start').scrollIntoView({block:'nearest'});
+      };
+      return tile;
+    }));
+    $('paper-counts').textContent='已完成 '+completed+' / '+timedSets.length+'　待巩固 '+low+'　暂无成绩 '+(timedSets.length-completed);
+    showPaperLog();
   }
 
   function startExam() {
@@ -610,6 +757,7 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     for (const q of answered) recordAnswer(q, exam.answers[q.id], false, now, beforeTurn);
     for (const q of papers[exam.set]) if (!exam.answers[q.id]) queueBlank(q, now);
     exam.submittedAt = now;
+    archiveScore(state);
     exam.timedOut = now >= exam.startedAt + examDuration;
     exam.position = 0;
     saveState();
@@ -674,6 +822,7 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     $('card').hidden = setup;
     if (setup) {
       card = null;
+      renderPapers();
       renderProgress();
       return;
     }
@@ -699,7 +848,7 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
       result.textContent=label+'  '+part.filter(item=>exam.answers[item.id]===item.answer).length+' / '+part.length;
       $('breakdown').append(result);
     }
-    $('timed-review-wrong').hidden = !finished || !papers[exam.set].some(q => state.records[q.id]?.pending);
+    $('timed-review-wrong').hidden = !finished || !paperMisses(exam).length;
     renderExamGrid();
     renderCard();
     renderProgress();
@@ -743,7 +892,95 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     $('timed-confirm-button').focus();
   }
 
+  function paperMisses(exam) {
+    return papers[exam.set].filter(q => exam.answers[q.id] !== q.answer);
+  }
+
+  function leaveRound() {
+    round = null;
+    $('round-end').hidden = true;
+    document.body.classList.remove('finishing');
+  }
+
+  function startRound(items, kind='review', exam=null, excluded=new Set()) {
+    state=loadState(state);
+    if(activeExam()) return switchMode('timed');
+    leaveRound();
+    mode='wrong';
+    refreshNavigation();
+    const now=Date.now();
+    const priority=q=>{
+      const r=state.records[q.id];
+      const type=exam ? (exam.answers[q.id]?0:1) : ({wrong:0,unsure:1,unanswered:2,correct:3}[r?.result] ?? 4);
+      return type*1000+(due(r,now)?0:100)-Math.min(r?.mistakes||0,99);
+    };
+    const queue=[...items];
+    if(kind==='review') queue.sort((a,b)=>priority(a)-priority(b));
+    const seen=new Set(excluded);
+    for(const q of queue) seen.add(q.id);
+    if(exam) for(const q of papers[exam.set]) seen.add(q.id);
+    round={queue,kind,exam,seen,results:[]};
+    if(kind==='similar') $('practice-filters').hidden=true;
+    $('empty').hidden=true;
+    showRoundCard();
+  }
+
+  function showRoundCard() {
+    const position=round.results.length;
+    if(position===round.queue.length) return endRound();
+    const question=round.queue[position];
+    const reason=round.kind==='similar'?'举一反三 · '+topics[question.topic]+'。试着把刚才的判断方法用在这道题上。':'本轮每题只出现一次。做完后，你可以选择同类题或返回主页。';
+    card={question,position,reason};
+    $('card').hidden=false;
+    renderCard();
+    renderProgress();
+    $('stem').focus();
+  }
+
+  function relatedQuestions() {
+    // Round-robin across the topics in this round, starting with the ones still missed.
+    const sources=[...round.retry,...round.queue];
+    const groups=[...new Set(sources.map(q=>q.topic))].map(topic=>{
+      const source=sources.find(q=>q.topic===topic);
+      const rank=q=>Number(Boolean(state.records[q.id]?.attempts))*4+
+        Number(q.chapter!==source.chapter)*2+Number(q.level!==source.level);
+      return questions.filter(q=>q.topic===topic && !round.seen.has(q.id))
+        .sort((a,b)=>rank(a)-rank(b));
+    });
+    const selected=[];
+    while(selected.length<5 && groups.some(group=>group.length)){
+      for(const group of groups) if(group.length && selected.length<5) selected.push(group.shift());
+    }
+    return selected;
+  }
+
+  function endRound() {
+    card=null;
+    $('card').hidden=true;
+    document.body.classList.add('finishing');
+    $('round-end').hidden=false;
+    $('more-rounds').open=false;
+    const {queue,results,exam,kind}=round;
+    round.retry=queue.filter((q,i)=>results[i]!=='correct');
+    round.related=relatedQuestions();
+    const skipped=results.every(r=>r==='skip');
+    $('round-title').textContent=skipped?'本轮已结束，题目已保留':kind==='similar'?'恭喜你完成举一反三！':'恭喜你完成本轮错题巩固！';
+    $('round-label').textContent=(exam?sets[exam.set]+' · ':'')+(kind==='similar'?'同类题':'错题复练')+' · 共 '+queue.length+' 题';
+    for(const key of ['correct','wrong','unsure','skip']) $('round-'+key).textContent=results.filter(r=>r===key).length;
+    $('round-note').textContent=skipped?'你可以在更多选择里重新练习。':round.retry.length?'本轮还有 '+round.retry.length+' 题可以再练。':'本轮全部答对，进度已记录。';
+    $('round-similar').disabled=!round.related.length;
+    $('similar-count').textContent=round.related.length?'再练 '+round.related.length+' 道同类题':'同类题已练完';
+    $('retry-misses').hidden=!round.retry.length || skipped;
+    $('retry-misses').textContent='只练答错、存疑和跳过的 '+round.retry.length+' 题';
+    $('round-score').hidden=!exam || exam.startedAt!==state.exam?.startedAt || exam.set!==state.exam?.set;
+    $('round-test').textContent=pausedExam()?'回到暂停的模拟卷':'另选模拟卷';
+    renderProgress();
+    $('round-title').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+
   function switchMode(next) {
+    leaveRound();
     state = loadState(state);
     if (mode !== 'timed') choosingPaper = mode==='home' && next==='timed';
     mode = activeExam() ? 'timed' : next;
@@ -757,6 +994,12 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
   }
 
   function move(delta = 1) {
+    if(!card) return;
+    if(round) {
+      round.results.push(card.review?.result || 'skip');
+      showRoundCard();
+      return;
+    }
     if (mode === 'timed') {
       goToExamQuestion(card.position + delta);
       return;
@@ -766,10 +1009,16 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
 
   function go(position, focus, previous = '') {
     state = loadState(state);
+    leaveRound();
+    refreshNavigation();
     const pool = getPool();
+    if(mode==='wrong') {
+      const pending=pool.filter(q=>state.records[q.id]?.pending);
+      if(pending.length) return startRound(pending);
+    }
     const choice = mode === 'ordered'
       ? (pool[position] ? { question: pool[position], reason: '', position } : null)
-      : recommend(pool, previous);
+      : mode==='wrong'?null:recommend(pool, previous);
     card = choice;
     $('card').hidden = !card;
     $('empty').hidden = Boolean(card);
@@ -791,6 +1040,11 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     const review = card.review;
     const timed = mode === 'timed';
     const ordered = mode === 'ordered';
+    const last=round && card.position===round.queue.length-1;
+    $('round-position').hidden=!round;
+    $('round-position').textContent=round?'本轮 '+(card.position+1)+' / '+round.queue.length:'';
+    $('next').textContent=last?'查看本轮结果 →':'下一题 →';
+    $('skip').textContent=last?'跳过并查看结果':'跳过';
     const origin = sets[q.set] + ' · 第 ' + q.number + ' 题';
     $('item-origin').textContent = ordered ? origin + ' · ' + (card.position + 1) + '/' + getPool().length : origin;
     $('item-category').textContent = 'Ch' + q.chapter + ' · ' + levels[q.level];
@@ -888,6 +1142,13 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
     }
   });
   $('choose-mode').addEventListener('click', ()=>{if(pauseExam())showHome();});
+  $('timed-set').addEventListener('change',showPaperLog);
+  $('goal-rate').addEventListener('change',()=>{
+    state=loadState(state);
+    state.target=parseInt($('goal-rate').value,10);
+    saveState();
+    renderPapers();
+  });
   $('timed-start').addEventListener('click', startExam);
   $('timed-submit').addEventListener('click', askToSubmitExam);
   $('timed-confirm-button').addEventListener('click', submitExam);
@@ -908,8 +1169,16 @@ details p{margin-top:8px;font-size:.9rem;color:var(--muted)}
   $('timed-review-wrong').addEventListener('click', () => {
     for (const id of filters) $(id).value = '';
     $('set').value = state.exam.set;
-    switchMode('wrong');
+    const exam=state.exam;
+    const items=paperMisses(exam);
+    if(items.length) startRound(items,'review',exam);
   });
+  $('round-similar').addEventListener('click',()=>startRound(round.related,'similar',round.exam,round.seen));
+  $('round-home').addEventListener('click',showHome);
+  $('round-repeat').addEventListener('click',()=>startRound(round.queue,round.kind,round.exam,round.seen));
+  $('retry-misses').addEventListener('click',()=>startRound(round.retry,round.kind,round.exam,round.seen));
+  $('round-score').addEventListener('click',()=>{switchMode('timed');$('timed-title').focus();});
+  $('round-test').addEventListener('click',()=>{showHome();switchMode('timed');$('timed-start').focus();});
   $('timed-grid').addEventListener('click', event => {
     const button = event.target.closest('[data-position]');
     if (button) goToExamQuestion(Number(button.dataset.position));
